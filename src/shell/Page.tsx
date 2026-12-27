@@ -1,6 +1,6 @@
 import { useIsFocused } from 'expo-router';
 import type { ReactNode } from 'react';
-import { Platform, ScrollView, StyleSheet, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
 import { colors, space } from '@/theme/tokens';
 import { useBreakpoint } from '@/theme/useBreakpoint';
 import { Footer } from './Footer';
@@ -34,25 +34,39 @@ export function PageHead({ title, description }: Pick<Props, 'title' | 'descript
 
 export function Page({ title, description, children, fixed }: Props) {
   const { isCompact } = useBreakpoint();
+  const content = fixed ? (
+    <View role="main" style={styles.main}>
+      {children}
+    </View>
+  ) : (
+    <ScrollView
+      style={styles.main}
+      contentContainerStyle={styles.content}
+      keyboardShouldPersistTaps="handled"
+      keyboardDismissMode="on-drag"
+      automaticallyAdjustKeyboardInsets
+    >
+      <View role="main" style={styles.body}>
+        {children}
+      </View>
+      {Platform.OS === 'web' || !isCompact ? <Footer /> : null}
+    </ScrollView>
+  );
   return (
     <View style={styles.page}>
       <PageHead title={title} description={description} />
       <Header />
-      {fixed ? (
-        <View role="main" style={styles.main}>
-          {children}
-        </View>
+      {Platform.OS === 'web' ? (
+        content
       ) : (
-        <ScrollView
+        // Android draws behind the keyboard, and iOS scroll views make their own room for it.
+        <KeyboardAvoidingView
+          behavior="padding"
+          enabled={fixed || Platform.OS === 'android'}
           style={styles.main}
-          contentContainerStyle={styles.content}
-          keyboardShouldPersistTaps="handled"
         >
-          <View role="main" style={styles.body}>
-            {children}
-          </View>
-          {Platform.OS === 'web' || !isCompact ? <Footer /> : null}
-        </ScrollView>
+          {content}
+        </KeyboardAvoidingView>
       )}
     </View>
   );

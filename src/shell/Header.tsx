@@ -10,7 +10,7 @@ import { Icon, type IconName } from '@/ui/Icon';
 import { IconButton } from '@/ui/IconButton';
 import type { Interaction } from '@/ui/interaction';
 import { Text } from '@/ui/Text';
-import { isActive, tabs } from './navigation';
+import { hidesTabs, isActive, tabs } from './navigation';
 import { Wordmark } from './Wordmark';
 
 const NAV: { href: Href; label: string }[] = [
@@ -53,7 +53,8 @@ export function Header() {
   const pathname = usePathname();
   const router = useRouter();
   const signedIn = useSession((s) => s.user !== null);
-  const nested = isCompact && !tabs.some((t) => t.href === pathname);
+  // Screens without the tab bar need a way out: iPhones have no system back button.
+  const nested = isCompact && (hidesTabs(pathname) || !tabs.some((t) => t.href === pathname));
 
   return (
     <View role="banner" style={[styles.header, { paddingTop: insets.top }]}>

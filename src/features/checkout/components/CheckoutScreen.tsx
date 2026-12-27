@@ -44,6 +44,19 @@ type InputProps = Omit<
   'value' | 'onChangeText' | 'error' | 'ref' | 'label'
 >;
 
+/** Top to bottom, as on the screen. The next key and the first error both follow it. */
+const FIELD_ORDER: readonly TextKey[] = [
+  'recipientName',
+  'street',
+  'city',
+  'postcode',
+  'courierNote',
+  'contactName',
+  'email',
+  'phone',
+  'cardMessage',
+];
+
 function initialForm(user: User | null): CheckoutForm {
   return {
     method: 'standard',
@@ -117,8 +130,18 @@ function Form({ cart, user }: { cart: PricedCart; user: User | null }) {
     if (errors[key]) setErrors((e) => ({ ...e, [key]: undefined }));
   };
 
+  const focusNext = (key: TextKey) =>
+    inputs.current[FIELD_ORDER[FIELD_ORDER.indexOf(key) + 1] ?? key]?.focus();
+
   const field = (key: TextKey, label: string, props?: InputProps) => (
     <Field
+      {...(props?.multiline
+        ? {}
+        : {
+            returnKeyType: 'next' as const,
+            submitBehavior: 'submit' as const,
+            onSubmitEditing: () => focusNext(key),
+          })}
       {...props}
       label={label}
       ref={(node) => {
@@ -136,18 +159,7 @@ function Form({ cart, user }: { cart: PricedCart; user: User | null }) {
     if (!parsed.success) {
       const found = fieldErrors<CheckoutForm>(parsed.error);
       setErrors(found);
-      const order: TextKey[] = [
-        'recipientName',
-        'street',
-        'city',
-        'postcode',
-        'contactName',
-        'email',
-        'phone',
-        'cardMessage',
-        'courierNote',
-      ];
-      const first = order.find((key) => found[key]);
+      const first = FIELD_ORDER.find((key) => found[key]);
       if (first) inputs.current[first]?.focus();
       return;
     }

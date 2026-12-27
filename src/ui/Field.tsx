@@ -40,6 +40,7 @@ export function Field({
       </Text>
       <TextInput
         ref={ref}
+        testID={`field-${label}`}
         {...rest}
         multiline={multiline}
         aria-label={label}

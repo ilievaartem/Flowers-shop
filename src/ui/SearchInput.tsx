@@ -19,6 +19,7 @@ export function SearchInput({ label, placeholder, value, onChange, ref }: Props)
       <Icon name="search" size={18} color={colors.inkFaint} />
       <TextInput
         ref={ref}
+        testID="search"
         aria-label={label}
         placeholder={placeholder}
         placeholderTextColor={colors.inkFaint}
