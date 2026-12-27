@@ -20,7 +20,16 @@ type Props = Omit<PressableProps, 'children' | 'style'> & {
   ref?: Ref<ComponentRef<typeof View>>;
 };
 
-export function IconButton({ label, icon, size = 44, filled, disabled, style, ref, ...rest }: Props) {
+export function IconButton({
+  label,
+  icon,
+  size = 44,
+  filled,
+  disabled,
+  style,
+  ref,
+  ...rest
+}: Props) {
   return (
     <Pressable
       ref={ref}
@@ -44,7 +53,11 @@ export function IconButton({ label, icon, size = 44, filled, disabled, style, re
         ];
       }}
     >
-      {typeof icon === 'string' ? <Icon name={icon as IconName} size={size < 40 ? 16 : 19} /> : icon}
+      {typeof icon === 'string' ? (
+        <Icon name={icon as IconName} size={size < 40 ? 16 : 19} />
+      ) : (
+        icon
+      )}
     </Pressable>
   );
 }

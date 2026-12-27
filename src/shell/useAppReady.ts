@@ -28,7 +28,9 @@ export function useAppReady(): boolean {
   useEffect(() => {
     void (async () => {
       await Promise.all(
-        [useCart, useFavorites, useSavedBouquets, useBuilder].map((store) => store.persist.rehydrate()),
+        [useCart, useFavorites, useSavedBouquets, useBuilder].map((store) =>
+          store.persist.rehydrate(),
+        ),
       );
       // The session comes last so account sync merges with hydrated stores, not empty ones.
       await restore();

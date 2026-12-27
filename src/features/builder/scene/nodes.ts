@@ -32,15 +32,15 @@ export function createNode(item: BouquetItem, still: boolean): NodeValues {
 
 export function moveNode(node: NodeValues, item: BouquetItem, delay: number, still: boolean): void {
   if (still) {
-    node.x.value = item.x;
-    node.y.value = item.y;
-    node.rotation.value = item.rotation;
-    node.scale.value = item.scale;
+    node.x.set(item.x);
+    node.y.set(item.y);
+    node.rotation.set(item.rotation);
+    node.scale.set(item.scale);
     return;
   }
   const to = (value: number) => withDelay(delay, withSpring(value, motion.spring));
-  node.x.value = to(item.x);
-  node.y.value = to(item.y);
-  node.rotation.value = to(item.rotation);
-  node.scale.value = to(item.scale);
+  node.x.set(to(item.x));
+  node.y.set(to(item.y));
+  node.rotation.set(to(item.rotation));
+  node.scale.set(to(item.scale));
 }

@@ -42,13 +42,25 @@ export function addStem(
 
 export function removeItem(design: BouquetDesign, id: string, stems: StemMap): BouquetDesign {
   if (!design.items.some((i) => i.id === id)) return design;
-  return withItems(design, arrange(design.items.filter((i) => i.id !== id), stems));
+  return withItems(
+    design,
+    arrange(
+      design.items.filter((i) => i.id !== id),
+      stems,
+    ),
+  );
 }
 
 export function duplicateItem(design: BouquetDesign, id: string, newId: string): BouquetDesign {
   const source = design.items.find((i) => i.id === id);
   if (!source || design.items.length >= MAX_STEMS) return design;
-  const copy = clampPlacement({ ...source, id: newId, x: source.x + 70, y: source.y + 46, pinned: true });
+  const copy = clampPlacement({
+    ...source,
+    id: newId,
+    x: source.x + 70,
+    y: source.y + 46,
+    pinned: true,
+  });
   const index = design.items.indexOf(source);
   return withItems(design, [
     ...design.items.slice(0, index + 1),
@@ -64,7 +76,11 @@ export function placeItem(design: BouquetDesign, id: string, next: Placement): B
   );
 }
 
-export function reorderItem(design: BouquetDesign, id: string, dir: 'forward' | 'backward'): BouquetDesign {
+export function reorderItem(
+  design: BouquetDesign,
+  id: string,
+  dir: 'forward' | 'backward',
+): BouquetDesign {
   const from = design.items.findIndex((i) => i.id === id);
   const to = from + (dir === 'forward' ? 1 : -1);
   if (from < 0 || to < 0 || to >= design.items.length) return design;
@@ -86,7 +102,13 @@ export function setQuantity(
   const target = Math.max(0, Math.floor(quantity));
   if (target < own.length) {
     const drop = new Set(own.slice(target).map((i) => i.id));
-    return withItems(design, arrange(design.items.filter((i) => !drop.has(i.id)), stems));
+    return withItems(
+      design,
+      arrange(
+        design.items.filter((i) => !drop.has(i.id)),
+        stems,
+      ),
+    );
   }
   let next = design;
   for (let n = own.length; n < target; n++) next = addStem(next, stemId, newId(), stems);
@@ -95,7 +117,13 @@ export function setQuantity(
 
 /** Forget hand placement and tie everything again. */
 export function retie(design: BouquetDesign, stems: StemMap): BouquetDesign {
-  return withItems(design, arrange(design.items.map((i) => ({ ...i, pinned: false })), stems));
+  return withItems(
+    design,
+    arrange(
+      design.items.map((i) => ({ ...i, pinned: false })),
+      stems,
+    ),
+  );
 }
 
 export type Recipe = {

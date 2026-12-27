@@ -2,7 +2,8 @@ import { Text as RNText, type TextProps as RNTextProps, type TextStyle } from 'r
 import { colors, fonts } from '@/theme/tokens';
 import { useBreakpoint } from '@/theme/useBreakpoint';
 
-type Variant = 'hero' | 'title' | 'heading' | 'subheading' | 'lead' | 'body' | 'small' | 'label' | 'latin';
+type Variant =
+  'hero' | 'title' | 'heading' | 'subheading' | 'lead' | 'body' | 'small' | 'label' | 'latin';
 
 type Props = RNTextProps & {
   variant?: Variant;

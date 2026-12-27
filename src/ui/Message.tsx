@@ -30,7 +30,18 @@ export function Message({ title, body, children, art, role }: Props) {
 }
 
 const styles = StyleSheet.create({
-  wrap: { alignItems: 'center', paddingVertical: space.xxl, paddingHorizontal: space.md, gap: space.md },
+  wrap: {
+    alignItems: 'center',
+    paddingVertical: space.xxl,
+    paddingHorizontal: space.md,
+    gap: space.md,
+  },
   body: { maxWidth: 440 },
-  actions: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 12, marginTop: space.sm },
+  actions: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+    gap: 12,
+    marginTop: space.sm,
+  },
 });

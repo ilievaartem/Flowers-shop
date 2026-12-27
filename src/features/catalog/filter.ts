@@ -57,7 +57,9 @@ function matches(p: Product, search: string): boolean {
   const text = plain(
     [p.name, p.latin, p.tagline, p.category, ...p.contains, ...p.colors, ...p.occasions].join(' '),
   );
-  return words.every((w) => text.includes(w) || (w.length > 3 && text.includes(w.replace(/s$/, ''))));
+  return words.every(
+    (w) => text.includes(w) || (w.length > 3 && text.includes(w.replace(/s$/, ''))),
+  );
 }
 
 const compare: Record<Sort, (a: Product, b: Product) => number> = {
@@ -88,7 +90,11 @@ const oneOf = <T extends string>(options: readonly T[], value: unknown): T | nul
 /** URL params are untrusted: unknown values fall back to "no filter". */
 export function parseCatalogParams(
   params: Params,
-  options: { categories: readonly Category[]; colors: readonly ColorFamily[]; occasions: readonly Occasion[] },
+  options: {
+    categories: readonly Category[];
+    colors: readonly ColorFamily[];
+    occasions: readonly Occasion[];
+  },
 ): CatalogQuery {
   const first = (key: string) => {
     const v = params[key];

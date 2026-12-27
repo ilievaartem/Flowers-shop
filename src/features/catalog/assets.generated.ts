@@ -1,5 +1,4 @@
 /* Generated from assets/. Metro needs a literal require() for every file. */
-/* eslint-disable @typescript-eslint/no-require-imports */
 export type BundledImage = { source: number | { uri: string }; aspect: number };
 
 export const stemImages: Readonly<Record<string, BundledImage>> = {

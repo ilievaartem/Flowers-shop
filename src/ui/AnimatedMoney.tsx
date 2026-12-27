@@ -29,7 +29,11 @@ export function AnimatedMoney({ cents, style, ...rest }: Props) {
   }, [cents, still]);
 
   return (
-    <Text {...rest} aria-label={formatMoney(cents)} style={[{ fontVariant: ['tabular-nums'] }, style]}>
+    <Text
+      {...rest}
+      aria-label={formatMoney(cents)}
+      style={[{ fontVariant: ['tabular-nums'] }, style]}
+    >
       {formatMoney(shown)}
     </Text>
   );

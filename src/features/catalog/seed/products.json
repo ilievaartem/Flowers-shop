@@ -7,23 +7,10 @@
     "category": "bouquets",
     "tagline": "Apricot roses in blush paper",
     "description": "Apricot roses and white carnations against dark fern, rolled in heavy blush paper the way market florists used to. It looks its best by lamplight.",
-    "contains": [
-      "Apricot rose",
-      "White carnation",
-      "Fern",
-      "Eucalyptus"
-    ],
-    "care": "Trim two centimetres off each stem at an angle, strip any leaves below the waterline and change the water every other day. Keep away from direct sun and ripening fruit.",
-    "colors": [
-      "orange",
-      "white",
-      "green"
-    ],
-    "occasions": [
-      "birthday",
-      "love",
-      "thanks"
-    ],
+    "contains": ["Apricot rose", "White carnation", "Fern", "Eucalyptus"],
+    "care": "Trim two centimeters off each stem at an angle, strip any leaves below the waterline and change the water every other day. Keep away from direct sun and ripening fruit.",
+    "colors": ["orange", "white", "green"],
+    "occasions": ["birthday", "love", "thanks"],
     "image": "evening-paper",
     "variants": [
       {
@@ -58,23 +45,10 @@
     "category": "bouquets",
     "tagline": "Peonies, carnations and olive, jug-ready",
     "description": "Our studio bouquet, named for the street we work on. Loose pink peonies, crimson carnations and a few arms of olive, cut to sit straight in a jug.",
-    "contains": [
-      "Pink peony",
-      "Crimson carnation",
-      "White stock",
-      "Olive"
-    ],
-    "care": "Trim two centimetres off each stem at an angle, strip any leaves below the waterline and change the water every other day. Keep away from direct sun and ripening fruit.",
-    "colors": [
-      "pink",
-      "red",
-      "white"
-    ],
-    "occasions": [
-      "birthday",
-      "thanks",
-      "home"
-    ],
+    "contains": ["Pink peony", "Crimson carnation", "White stock", "Olive"],
+    "care": "Trim two centimeters off each stem at an angle, strip any leaves below the waterline and change the water every other day. Keep away from direct sun and ripening fruit.",
+    "colors": ["pink", "red", "white"],
+    "occasions": ["birthday", "thanks", "home"],
     "image": "orchard-row",
     "variants": [
       {
@@ -109,20 +83,10 @@
     "category": "bouquets",
     "tagline": "Cream roses with one hot coal",
     "description": "A tight dome of cream roses, warmed from inside by coral ones that open a day later. Small, dense and heavier than it looks.",
-    "contains": [
-      "Cream rose",
-      "Coral rose",
-      "Salal"
-    ],
-    "care": "Trim two centimetres off each stem at an angle, strip any leaves below the waterline and change the water every other day. Keep away from direct sun and ripening fruit.",
-    "colors": [
-      "orange",
-      "white"
-    ],
-    "occasions": [
-      "love",
-      "birthday"
-    ],
+    "contains": ["Cream rose", "Coral rose", "Salal"],
+    "care": "Trim two centimeters off each stem at an angle, strip any leaves below the waterline and change the water every other day. Keep away from direct sun and ripening fruit.",
+    "colors": ["orange", "white"],
+    "occasions": ["love", "birthday"],
     "image": "ember",
     "variants": [
       {
@@ -157,22 +121,10 @@
     "category": "bouquets",
     "tagline": "Lisianthus, hydrangea and spray roses",
     "description": "Soft pinks and creams with green hydrangea underneath. Made for weddings, ordered mostly for Tuesdays.",
-    "contains": [
-      "Lisianthus",
-      "Green hydrangea",
-      "Spray rose",
-      "Astrantia"
-    ],
-    "care": "Trim two centimetres off each stem at an angle, strip any leaves below the waterline and change the water every other day. Keep away from direct sun and ripening fruit.",
-    "colors": [
-      "pink",
-      "white",
-      "green"
-    ],
-    "occasions": [
-      "love",
-      "thanks"
-    ],
+    "contains": ["Lisianthus", "Green hydrangea", "Spray rose", "Astrantia"],
+    "care": "Trim two centimeters off each stem at an angle, strip any leaves below the waterline and change the water every other day. Keep away from direct sun and ripening fruit.",
+    "colors": ["pink", "white", "green"],
+    "occasions": ["love", "thanks"],
     "image": "first-dance",
     "variants": [
       {
@@ -207,21 +159,10 @@
     "category": "bouquets",
     "tagline": "Violet orchids in silver foliage",
     "description": "Violet vanda orchids caught in wild carrot, thistle and silver eucalyptus. The coolest bouquet we make, and the longest lasting.",
-    "contains": [
-      "Vanda orchid",
-      "Wild carrot",
-      "Thistle",
-      "Silver eucalyptus"
-    ],
-    "care": "Trim two centimetres off each stem at an angle, strip any leaves below the waterline and change the water every other day. Keep away from direct sun and ripening fruit.",
-    "colors": [
-      "purple",
-      "green"
-    ],
-    "occasions": [
-      "birthday",
-      "home"
-    ],
+    "contains": ["Vanda orchid", "Wild carrot", "Thistle", "Silver eucalyptus"],
+    "care": "Trim two centimeters off each stem at an angle, strip any leaves below the waterline and change the water every other day. Keep away from direct sun and ripening fruit.",
+    "colors": ["purple", "green"],
+    "occasions": ["birthday", "home"],
     "image": "blue-hour",
     "variants": [
       {
@@ -256,21 +197,10 @@
     "category": "bouquets",
     "tagline": "Pink on pink, with green edges",
     "description": "Garden roses, lisianthus and veronica in every pink we could find that week, loosened with trailing jasmine.",
-    "contains": [
-      "Garden rose",
-      "Lisianthus",
-      "Veronica",
-      "Jasmine"
-    ],
-    "care": "Trim two centimetres off each stem at an angle, strip any leaves below the waterline and change the water every other day. Keep away from direct sun and ripening fruit.",
-    "colors": [
-      "pink",
-      "green"
-    ],
-    "occasions": [
-      "birthday",
-      "love"
-    ],
+    "contains": ["Garden rose", "Lisianthus", "Veronica", "Jasmine"],
+    "care": "Trim two centimeters off each stem at an angle, strip any leaves below the waterline and change the water every other day. Keep away from direct sun and ripening fruit.",
+    "colors": ["pink", "green"],
+    "occasions": ["birthday", "love"],
     "image": "raspberry-fool",
     "variants": [
       {
@@ -305,22 +235,10 @@
     "category": "bouquets",
     "tagline": "Dahlias, rowan berries, dark leaves",
     "description": "One enormous orange dahlia holds court over rowan berries, pink spray roses and copper beech. Only while dahlias last.",
-    "contains": [
-      "Orange dahlia",
-      "Rowan berry",
-      "Spray rose",
-      "Copper beech"
-    ],
-    "care": "Trim two centimetres off each stem at an angle, strip any leaves below the waterline and change the water every other day. Keep away from direct sun and ripening fruit.",
-    "colors": [
-      "orange",
-      "pink",
-      "green"
-    ],
-    "occasions": [
-      "home",
-      "thanks"
-    ],
+    "contains": ["Orange dahlia", "Rowan berry", "Spray rose", "Copper beech"],
+    "care": "Trim two centimeters off each stem at an angle, strip any leaves below the waterline and change the water every other day. Keep away from direct sun and ripening fruit.",
+    "colors": ["orange", "pink", "green"],
+    "occasions": ["home", "thanks"],
     "image": "harvest-table",
     "variants": [
       {
@@ -355,22 +273,10 @@
     "category": "bouquets",
     "tagline": "A small wild handful, jar included",
     "description": "Cosmos, cornflowers and buttercups gathered loosely and sent in a burlap-wrapped jar. Put it straight on the table.",
-    "contains": [
-      "Cosmos",
-      "Cornflower",
-      "Buttercup",
-      "Statice"
-    ],
-    "care": "Trim two centimetres off each stem at an angle, strip any leaves below the waterline and change the water every other day. Keep away from direct sun and ripening fruit.",
-    "colors": [
-      "pink",
-      "yellow",
-      "purple"
-    ],
-    "occasions": [
-      "thanks",
-      "home"
-    ],
+    "contains": ["Cosmos", "Cornflower", "Buttercup", "Statice"],
+    "care": "Trim two centimeters off each stem at an angle, strip any leaves below the waterline and change the water every other day. Keep away from direct sun and ripening fruit.",
+    "colors": ["pink", "yellow", "purple"],
+    "occasions": ["thanks", "home"],
     "image": "jam-jar-meadow",
     "variants": [
       {
@@ -404,22 +310,11 @@
     "latin": "Rosa, Eucalyptus",
     "category": "bouquets",
     "tagline": "Shell-pink roses and eucalyptus",
-    "description": "Shell-pink roses, waxflower and soft grey eucalyptus, tied low so it nestles into a wide vase.",
-    "contains": [
-      "Shell-pink rose",
-      "Waxflower",
-      "Eucalyptus"
-    ],
-    "care": "Trim two centimetres off each stem at an angle, strip any leaves below the waterline and change the water every other day. Keep away from direct sun and ripening fruit.",
-    "colors": [
-      "pink",
-      "white",
-      "green"
-    ],
-    "occasions": [
-      "love",
-      "sympathy"
-    ],
+    "description": "Shell-pink roses, waxflower and soft gray eucalyptus, tied low so it nestles into a wide vase.",
+    "contains": ["Shell-pink rose", "Waxflower", "Eucalyptus"],
+    "care": "Trim two centimeters off each stem at an angle, strip any leaves below the waterline and change the water every other day. Keep away from direct sun and ripening fruit.",
+    "colors": ["pink", "white", "green"],
+    "occasions": ["love", "sympathy"],
     "image": "woodland-roses",
     "variants": [
       {
@@ -454,21 +349,10 @@
     "category": "bouquets",
     "tagline": "Cream blooms, gold foliage, no fuss",
     "description": "Cream ranunculus and roses among olive and autumn oak. Calm enough for a difficult day and handsome enough for a good one.",
-    "contains": [
-      "Cream ranunculus",
-      "White rose",
-      "Olive",
-      "Autumn oak"
-    ],
-    "care": "Trim two centimetres off each stem at an angle, strip any leaves below the waterline and change the water every other day. Keep away from direct sun and ripening fruit.",
-    "colors": [
-      "white",
-      "green"
-    ],
-    "occasions": [
-      "sympathy",
-      "love"
-    ],
+    "contains": ["Cream ranunculus", "White rose", "Olive", "Autumn oak"],
+    "care": "Trim two centimeters off each stem at an angle, strip any leaves below the waterline and change the water every other day. Keep away from direct sun and ripening fruit.",
+    "colors": ["white", "green"],
+    "occasions": ["sympathy", "love"],
     "image": "white-night",
     "variants": [
       {
@@ -503,18 +387,10 @@
     "category": "bunches",
     "tagline": "Still growing after you cut them",
     "description": "Tulips keep stretching towards the light in the vase, so the bunch you have on Friday is not the bunch you were given on Monday.",
-    "contains": [
-      "Yellow tulip"
-    ],
-    "care": "Trim two centimetres off each stem at an angle, strip any leaves below the waterline and change the water every other day. Keep away from direct sun and ripening fruit.",
-    "colors": [
-      "yellow"
-    ],
-    "occasions": [
-      "birthday",
-      "thanks",
-      "home"
-    ],
+    "contains": ["Yellow tulip"],
+    "care": "Trim two centimeters off each stem at an angle, strip any leaves below the waterline and change the water every other day. Keep away from direct sun and ripening fruit.",
+    "colors": ["yellow"],
+    "occasions": ["birthday", "thanks", "home"],
     "image": "yellow-tulips",
     "variants": [
       {
@@ -547,22 +423,12 @@
     "name": "Market Tulips",
     "latin": "Tulipa gesneriana",
     "category": "bunches",
-    "tagline": "Every colour on the stall",
+    "tagline": "Every color on the stall",
     "description": "Whatever came in that morning, mixed: white, coral, plum, magenta and the odd yellow.",
-    "contains": [
-      "Mixed tulips"
-    ],
-    "care": "Trim two centimetres off each stem at an angle, strip any leaves below the waterline and change the water every other day. Keep away from direct sun and ripening fruit.",
-    "colors": [
-      "pink",
-      "red",
-      "white",
-      "purple"
-    ],
-    "occasions": [
-      "birthday",
-      "home"
-    ],
+    "contains": ["Mixed tulips"],
+    "care": "Trim two centimeters off each stem at an angle, strip any leaves below the waterline and change the water every other day. Keep away from direct sun and ripening fruit.",
+    "colors": ["pink", "red", "white", "purple"],
+    "occasions": ["birthday", "home"],
     "image": "market-tulips",
     "variants": [
       {
@@ -597,17 +463,10 @@
     "category": "bunches",
     "tagline": "Tight buds that open like a sigh",
     "description": "Sent in bud so you get the whole performance. Expect them to double in size by the third day.",
-    "contains": [
-      "Pink peony"
-    ],
-    "care": "Trim two centimetres off each stem at an angle, strip any leaves below the waterline and change the water every other day. Keep away from direct sun and ripening fruit.",
-    "colors": [
-      "pink"
-    ],
-    "occasions": [
-      "love",
-      "birthday"
-    ],
+    "contains": ["Pink peony"],
+    "care": "Trim two centimeters off each stem at an angle, strip any leaves below the waterline and change the water every other day. Keep away from direct sun and ripening fruit.",
+    "colors": ["pink"],
+    "occasions": ["love", "birthday"],
     "image": "farmhouse-peonies",
     "variants": [
       {
@@ -642,19 +501,10 @@
     "category": "bunches",
     "tagline": "Cream and blush, fully double",
     "description": "A paler mix than our farmhouse bunch: cream, shell and the lightest pink, with their leaves left on.",
-    "contains": [
-      "Cream peony",
-      "Blush peony"
-    ],
-    "care": "Trim two centimetres off each stem at an angle, strip any leaves below the waterline and change the water every other day. Keep away from direct sun and ripening fruit.",
-    "colors": [
-      "white",
-      "pink"
-    ],
-    "occasions": [
-      "love",
-      "sympathy"
-    ],
+    "contains": ["Cream peony", "Blush peony"],
+    "care": "Trim two centimeters off each stem at an angle, strip any leaves below the waterline and change the water every other day. Keep away from direct sun and ripening fruit.",
+    "colors": ["white", "pink"],
+    "occasions": ["love", "sympathy"],
     "image": "cloud-peonies",
     "variants": [
       {
@@ -689,18 +539,10 @@
     "category": "bunches",
     "tagline": "The cheapest good mood we sell",
     "description": "A generous fistful of field chamomile. Smells faintly of apples, and dries well if you forget about it.",
-    "contains": [
-      "Chamomile"
-    ],
-    "care": "Trim two centimetres off each stem at an angle, strip any leaves below the waterline and change the water every other day. Keep away from direct sun and ripening fruit.",
-    "colors": [
-      "white",
-      "yellow"
-    ],
-    "occasions": [
-      "thanks",
-      "home"
-    ],
+    "contains": ["Chamomile"],
+    "care": "Trim two centimeters off each stem at an angle, strip any leaves below the waterline and change the water every other day. Keep away from direct sun and ripening fruit.",
+    "colors": ["white", "yellow"],
+    "occasions": ["thanks", "home"],
     "image": "chamomile",
     "variants": [
       {
@@ -729,18 +571,10 @@
     "category": "bunches",
     "tagline": "White petals with an ink-drawn edge",
     "description": "Paper-thin petals, each with a fine plum margin, as if someone went round them with a pen.",
-    "contains": [
-      "Picotee ranunculus"
-    ],
-    "care": "Trim two centimetres off each stem at an angle, strip any leaves below the waterline and change the water every other day. Keep away from direct sun and ripening fruit.",
-    "colors": [
-      "white",
-      "purple"
-    ],
-    "occasions": [
-      "love",
-      "home"
-    ],
+    "contains": ["Picotee ranunculus"],
+    "care": "Trim two centimeters off each stem at an angle, strip any leaves below the waterline and change the water every other day. Keep away from direct sun and ripening fruit.",
+    "colors": ["white", "purple"],
+    "occasions": ["love", "home"],
     "image": "ranunculus",
     "variants": [
       {
@@ -775,19 +609,10 @@
     "category": "bunches",
     "tagline": "Raspberry-ripple gerbera",
     "description": "Striped pink gerbera with dark hypericum berries for company. Straight-backed and cheerful.",
-    "contains": [
-      "Pink gerbera",
-      "Hypericum"
-    ],
-    "care": "Trim two centimetres off each stem at an angle, strip any leaves below the waterline and change the water every other day. Keep away from direct sun and ripening fruit.",
-    "colors": [
-      "pink",
-      "green"
-    ],
-    "occasions": [
-      "birthday",
-      "thanks"
-    ],
+    "contains": ["Pink gerbera", "Hypericum"],
+    "care": "Trim two centimeters off each stem at an angle, strip any leaves below the waterline and change the water every other day. Keep away from direct sun and ripening fruit.",
+    "colors": ["pink", "green"],
+    "occasions": ["birthday", "thanks"],
     "image": "gerbera",
     "variants": [
       {
@@ -822,17 +647,10 @@
     "category": "dried",
     "tagline": "Small yellow full stops",
     "description": "Perfect yellow spheres on bare stems. They dry exactly as they are and stay that way for years.",
-    "contains": [
-      "Craspedia"
-    ],
+    "contains": ["Craspedia"],
     "care": "Keep dry and out of strong sunlight. Dust now and then with a hairdryer on its coolest setting. No water, ever.",
-    "colors": [
-      "yellow"
-    ],
-    "occasions": [
-      "home",
-      "thanks"
-    ],
+    "colors": ["yellow"],
+    "occasions": ["home", "thanks"],
     "image": "billy-buttons",
     "variants": [
       {
@@ -867,18 +685,10 @@
     "category": "dried",
     "tagline": "Gypsophila, dyed a deep sea blue",
     "description": "A cloud of dried gypsophila tinted blue-green and folded into white tissue. Ready to stand in an empty vase.",
-    "contains": [
-      "Dyed gypsophila"
-    ],
+    "contains": ["Dyed gypsophila"],
     "care": "Keep dry and out of strong sunlight. Dust now and then with a hairdryer on its coolest setting. No water, ever.",
-    "colors": [
-      "green",
-      "white"
-    ],
-    "occasions": [
-      "home",
-      "birthday"
-    ],
+    "colors": ["green", "white"],
+    "occasions": ["home", "birthday"],
     "image": "blue-mist",
     "variants": [
       {
@@ -906,21 +716,11 @@
     "latin": "Protea, Lilium, Phragmites",
     "category": "dried",
     "tagline": "Rust, bark and old lace",
-    "description": "Dried protea and reed with bleached lilies, in the colours of a field after the harvest. No two are quite alike.",
-    "contains": [
-      "Dried protea",
-      "Bleached lily",
-      "Reed"
-    ],
+    "description": "Dried protea and reed with bleached lilies, in the colors of a field after the harvest. No two are quite alike.",
+    "contains": ["Dried protea", "Bleached lily", "Reed"],
     "care": "Keep dry and out of strong sunlight. Dust now and then with a hairdryer on its coolest setting. No water, ever.",
-    "colors": [
-      "orange",
-      "white"
-    ],
-    "occasions": [
-      "home",
-      "sympathy"
-    ],
+    "colors": ["orange", "white"],
+    "occasions": ["home", "sympathy"],
     "image": "copper-field",
     "variants": [
       {
@@ -955,18 +755,10 @@
     "category": "plants",
     "tagline": "Thrives on being forgotten",
     "description": "A striped little succulent in a charcoal pot. Comfortable on a desk, untroubled by holidays.",
-    "contains": [
-      "Haworthia",
-      "Charcoal pot"
-    ],
+    "contains": ["Haworthia", "Charcoal pot"],
     "care": "Bright, indirect light. Water when the top of the soil is dry to the touch, then let it drain fully.",
-    "colors": [
-      "green"
-    ],
-    "occasions": [
-      "home",
-      "thanks"
-    ],
+    "colors": ["green"],
+    "occasions": ["home", "thanks"],
     "image": "haworthia",
     "variants": [
       {
@@ -995,19 +787,10 @@
     "category": "plants",
     "tagline": "A flower that forgot to be a flower",
     "description": "Powdery blue rosette in a white cup. Give it sun and very little else.",
-    "contains": [
-      "Echeveria",
-      "Ceramic cup"
-    ],
+    "contains": ["Echeveria", "Ceramic cup"],
     "care": "Bright, indirect light. Water when the top of the soil is dry to the touch, then let it drain fully.",
-    "colors": [
-      "green",
-      "purple"
-    ],
-    "occasions": [
-      "home",
-      "love"
-    ],
+    "colors": ["green", "purple"],
+    "occasions": ["home", "love"],
     "image": "echeveria",
     "variants": [
       {
@@ -1035,18 +818,11 @@
     "latin": "Asplenium nidus",
     "category": "plants",
     "tagline": "Glossy, green and glad of a bathroom",
-    "description": "Wide rippled fronds that unroll from the centre. Likes steam, shade and being near the bath.",
-    "contains": [
-      "Bird's nest fern",
-      "White planter"
-    ],
+    "description": "Wide rippled fronds that unroll from the center. Likes steam, shade and being near the bath.",
+    "contains": ["Bird's nest fern", "White planter"],
     "care": "Bright, indirect light. Water when the top of the soil is dry to the touch, then let it drain fully.",
-    "colors": [
-      "green"
-    ],
-    "occasions": [
-      "home"
-    ],
+    "colors": ["green"],
+    "occasions": ["home"],
     "image": "birds-nest-fern",
     "variants": [
       {
@@ -1075,21 +851,10 @@
     "category": "plants",
     "tagline": "Three terracotta pots, one long life",
     "description": "Haworthia, aloe and gasteria, potted in old terracotta with white gravel. Water once a month and take the credit.",
-    "contains": [
-      "Haworthia",
-      "Aloe",
-      "Gasteria",
-      "Terracotta pots"
-    ],
+    "contains": ["Haworthia", "Aloe", "Gasteria", "Terracotta pots"],
     "care": "Bright, indirect light. Water when the top of the soil is dry to the touch, then let it drain fully.",
-    "colors": [
-      "green",
-      "orange"
-    ],
-    "occasions": [
-      "home",
-      "birthday"
-    ],
+    "colors": ["green", "orange"],
+    "occasions": ["home", "birthday"],
     "image": "desert-trio",
     "variants": [
       {

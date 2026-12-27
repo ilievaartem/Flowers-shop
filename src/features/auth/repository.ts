@@ -69,7 +69,10 @@ export const localAuth: AuthRepository = {
     }
     const user: User = { id: createId(), email, name, phone: '', address: null };
     const salt = createId();
-    await writeJson('demo.accounts', [...accounts, { user, salt, hash: await hashOf(salt, password) }]);
+    await writeJson('demo.accounts', [
+      ...accounts,
+      { user, salt, hash: await hashOf(salt, password) },
+    ]);
     await writeJson('demo.session', user.id);
     return { user, needsConfirmation: false };
   },

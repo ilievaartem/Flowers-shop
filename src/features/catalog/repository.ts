@@ -48,14 +48,15 @@ const productRow = z
   })
   .transform((row) =>
     productSchema.parse({
-    ...row,
-    isNew: row.is_new,
-    inStock: row.in_stock,
-    addedOn: row.added_on,
-    variants: [...row.product_variants]
-      .sort((a, b) => a.position - b.position)
-      .map((v) => ({ id: v.id, label: v.label, detail: v.detail, priceCents: v.price_cents })),
-  }));
+      ...row,
+      isNew: row.is_new,
+      inStock: row.in_stock,
+      addedOn: row.added_on,
+      variants: [...row.product_variants]
+        .sort((a, b) => a.position - b.position)
+        .map((v) => ({ id: v.id, label: v.label, detail: v.detail, priceCents: v.price_cents })),
+    }),
+  );
 
 const stemRow = z
   .object({
@@ -72,11 +73,12 @@ const stemRow = z
   })
   .transform((row) =>
     stemSchema.parse({
-    ...row,
-    priceCents: row.price_cents,
-    attach: { x: row.attach_x, y: row.attach_y },
-    stemColor: row.stem_color,
-  }));
+      ...row,
+      priceCents: row.price_cents,
+      attach: { x: row.attach_x, y: row.attach_y },
+      stemColor: row.stem_color,
+    }),
+  );
 
 const remoteCatalog: CatalogRepository = {
   async listProducts() {

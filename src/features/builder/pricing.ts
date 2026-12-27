@@ -5,7 +5,13 @@ import type { BouquetDesign } from './types';
 /** Mirrors `bouquet_price_cents` in supabase/migrations. The server's figure is the one charged. */
 export const TYING_FEE_CENTS = 800;
 
-export type PriceLine = { stemId: string; name: string; quantity: number; unitCents: number; totalCents: number };
+export type PriceLine = {
+  stemId: string;
+  name: string;
+  quantity: number;
+  unitCents: number;
+  totalCents: number;
+};
 
 export type BouquetPrice = {
   lines: PriceLine[];
@@ -24,7 +30,13 @@ export function priceBouquet(
     const stem = stems.get(stemId);
     if (!stem) return [];
     return [
-      { stemId, name: stem.name, quantity, unitCents: stem.priceCents, totalCents: stem.priceCents * quantity },
+      {
+        stemId,
+        name: stem.name,
+        quantity,
+        unitCents: stem.priceCents,
+        totalCents: stem.priceCents * quantity,
+      },
     ];
   });
   const stemsCents = lines.reduce((sum, l) => sum + l.totalCents, 0);

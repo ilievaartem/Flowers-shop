@@ -13,7 +13,10 @@ const bouquetRows = z.array(
 );
 
 /** Union of both lists, keeping whichever copy of a bouquet was edited last. */
-export function mergeBouquets(a: readonly SavedBouquet[], b: readonly SavedBouquet[]): SavedBouquet[] {
+export function mergeBouquets(
+  a: readonly SavedBouquet[],
+  b: readonly SavedBouquet[],
+): SavedBouquet[] {
   const byId = new Map<string, SavedBouquet>();
   for (const item of [...a, ...b]) {
     const seen = byId.get(item.id);
@@ -33,7 +36,11 @@ async function pushFavorites(userId: string, before: readonly string[], after: r
     if (error) throw error;
   }
   if (removed.length) {
-    const { error } = await db.from('favorites').delete().eq('user_id', userId).in('product_id', removed);
+    const { error } = await db
+      .from('favorites')
+      .delete()
+      .eq('user_id', userId)
+      .in('product_id', removed);
     if (error) throw error;
   }
 }
@@ -48,7 +55,12 @@ async function pushBouquets(
   const removed = before.filter((b) => !after.some((a) => a.id === b.id)).map((b) => b.id);
   if (changed.length) {
     const { error } = await db.from('saved_bouquets').upsert(
-      changed.map((b) => ({ id: b.id, user_id: userId, design: b.design, updated_at: b.updatedAt })),
+      changed.map((b) => ({
+        id: b.id,
+        user_id: userId,
+        design: b.design,
+        updated_at: b.updatedAt,
+      })),
     );
     if (error) throw error;
   }

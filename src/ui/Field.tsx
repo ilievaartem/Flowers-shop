@@ -8,18 +8,35 @@ type Props = Omit<TextInputProps, 'style'> & {
   error?: string;
   hint?: string;
   optional?: boolean;
+  /** Share a wrapping row with other fields. */
+  inRow?: boolean;
   ref?: Ref<ComponentRef<typeof TextInput>>;
 };
 
-export function Field({ label, error, hint, optional, multiline, onFocus, onBlur, ref, ...rest }: Props) {
+export function Field({
+  label,
+  error,
+  hint,
+  optional,
+  inRow,
+  multiline,
+  onFocus,
+  onBlur,
+  ref,
+  ...rest
+}: Props) {
   const id = useId();
   const [focused, setFocused] = useState(false);
   const message = error ?? hint;
   return (
-    <View style={styles.field}>
+    <View style={[styles.field, inRow && styles.inRow]}>
       <Text variant="label" nativeID={`${id}-label`}>
         {label}
-        {optional ? <Text variant="small" color="inkSoft">{'  '}optional</Text> : null}
+        {optional ? (
+          <Text variant="small" color="inkSoft">
+            {'  '}optional
+          </Text>
+        ) : null}
       </Text>
       <TextInput
         ref={ref}
@@ -59,7 +76,8 @@ export function Field({ label, error, hint, optional, multiline, onFocus, onBlur
 }
 
 const styles = StyleSheet.create({
-  field: { gap: 6, flexGrow: 1, flexShrink: 1, flexBasis: 200, minWidth: 0 },
+  field: { gap: 6 },
+  inRow: { flexGrow: 1, flexShrink: 1, flexBasis: 200, minWidth: 0 },
   input: {
     minHeight: 50,
     borderWidth: 1,

@@ -49,7 +49,9 @@ export const BouquetPreview = memo(function BouquetPreview({ design, stems, widt
           <View
             style={[
               styles.layer,
-              place(upperStem(item, (stem.attach.x - 0.5) * stem.width, (stem.attach.y - 0.5) * height)),
+              place(
+                upperStem(item, (stem.attach.x - 0.5) * stem.width, (stem.attach.y - 0.5) * height),
+              ),
             ]}
           >
             <StemBar color={stem.stemColor} />

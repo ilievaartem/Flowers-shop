@@ -107,15 +107,44 @@ export const Ribbon = memo(function Ribbon({ ribbon, width }: { ribbon: RibbonId
         </G>
       ) : (
         <G>
-          <Path d="M488 940 Q470 1010 420 1086 L450 1078 L462 1104 Q506 1010 512 945 Z" fill={`url(#${loop})`} />
-          <Path d="M500 940 Q530 1015 588 1070 L556 1072 L550 1100 Q498 1020 484 945 Z" fill={`url(#${loop})`} />
+          <Path
+            d="M488 940 Q470 1010 420 1086 L450 1078 L462 1104 Q506 1010 512 945 Z"
+            fill={`url(#${loop})`}
+          />
+          <Path
+            d="M500 940 Q530 1015 588 1070 L556 1072 L550 1100 Q498 1020 484 945 Z"
+            fill={`url(#${loop})`}
+          />
           <Path d="M456 912 Q500 926 544 910 L546 950 Q500 966 454 952 Z" fill={`url(#${band})`} />
-          <Path d="M496 932 Q430 862 376 880 Q344 900 368 944 Q400 984 496 940 Z" fill={`url(#${loop})`} />
-          <Path d="M504 932 Q570 860 626 878 Q658 898 634 942 Q602 984 504 940 Z" fill={`url(#${loop})`} />
-          <Path d="M490 930 Q440 900 404 906 Q392 922 410 934 Q446 944 490 936 Z" fill={dark} opacity={0.55} />
-          <Path d="M510 930 Q560 898 598 904 Q610 920 592 932 Q554 944 510 936 Z" fill={dark} opacity={0.55} />
-          <Path d="M482 918 Q500 910 518 918 Q526 936 518 954 Q500 962 482 954 Q474 936 482 918 Z" fill={color} />
-          <Path d="M490 922 Q486 938 491 952 M508 921 Q513 937 508 953" stroke={dark} strokeOpacity={0.5} strokeWidth={2.5} fill="none" />
+          <Path
+            d="M496 932 Q430 862 376 880 Q344 900 368 944 Q400 984 496 940 Z"
+            fill={`url(#${loop})`}
+          />
+          <Path
+            d="M504 932 Q570 860 626 878 Q658 898 634 942 Q602 984 504 940 Z"
+            fill={`url(#${loop})`}
+          />
+          <Path
+            d="M490 930 Q440 900 404 906 Q392 922 410 934 Q446 944 490 936 Z"
+            fill={dark}
+            opacity={0.55}
+          />
+          <Path
+            d="M510 930 Q560 898 598 904 Q610 920 592 932 Q554 944 510 936 Z"
+            fill={dark}
+            opacity={0.55}
+          />
+          <Path
+            d="M482 918 Q500 910 518 918 Q526 936 518 954 Q500 962 482 954 Q474 936 482 918 Z"
+            fill={color}
+          />
+          <Path
+            d="M490 922 Q486 938 491 952 M508 921 Q513 937 508 953"
+            stroke={dark}
+            strokeOpacity={0.5}
+            strokeWidth={2.5}
+            fill="none"
+          />
         </G>
       )}
     </Svg>

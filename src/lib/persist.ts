@@ -39,4 +39,5 @@ export async function readJson<T>(key: string, schema: z.ZodType<T>, fallback: T
 export const writeJson = (key: string, value: unknown): Promise<void> =>
   AsyncStorage.setItem(`anthology.${key}`, JSON.stringify(value));
 
-export const removeKey = (key: string): Promise<void> => AsyncStorage.removeItem(`anthology.${key}`);
+export const removeKey = (key: string): Promise<void> =>
+  AsyncStorage.removeItem(`anthology.${key}`);

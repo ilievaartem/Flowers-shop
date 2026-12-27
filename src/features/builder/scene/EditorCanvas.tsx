@@ -49,7 +49,9 @@ export function EditorCanvas({ design, stems, width, selectedId, onSelect, onPla
       items.flatMap((item) => {
         const stem = stems.get(item.stemId);
         if (!stem) return [];
-        return [{ id: item.id, stem, width: stem.width, height: stem.width / stemImage(stem.id).aspect }];
+        return [
+          { id: item.id, stem, width: stem.width, height: stem.width / stemImage(stem.id).aspect },
+        ];
       }),
     [items, stems],
   );
@@ -80,9 +82,11 @@ export function EditorCanvas({ design, stems, width, selectedId, onSelect, onPla
     known.current = new Set(items.map((i) => i.id));
     for (const id of registry.keys()) if (!known.current.has(id)) registry.delete(id);
     if (arrivals > 0 && !still) {
-      gust.value = withSequence(
-        withTiming(1, { duration: 180 }),
-        withSpring(0, { damping: 5, stiffness: 60, mass: 0.8 }),
+      gust.set(
+        withSequence(
+          withTiming(1, { duration: 180 }),
+          withSpring(0, { damping: 5, stiffness: 60, mass: 0.8 }),
+        ),
       );
     }
   }, [items, nodes, registry, gust, still]);
@@ -107,15 +111,15 @@ export function EditorCanvas({ design, stems, width, selectedId, onSelect, onPla
     };
     const begin = () => {
       'worklet';
-      running.value += 1;
-      touched.value = true;
+      running.set(running.value + 1);
+      touched.set(true);
     };
     const finish = () => {
       'worklet';
-      running.value -= 1;
+      running.set(running.value - 1);
       const id = grabbed.value;
       if (running.value > 0 || id === null || !nodes[id] || !touched.value) return;
-      touched.value = false;
+      touched.set(false);
       const p = read(id);
       scheduleOnRN(commit, id, p.x, p.y, p.rotation, p.scale);
     };
@@ -134,25 +138,45 @@ export function EditorCanvas({ design, stems, width, selectedId, onSelect, onPla
             return Math.hypot(at.x - px, at.y - py) < HANDLE_REACH / k;
           };
           const hold = (next: Mode) => {
-            mode.value = next;
-            grabbed.value = current.id;
-            start.value = {
+            mode.set(next);
+            grabbed.set(current.id);
+            start.set({
               ...p,
               angle: Math.atan2(py - p.y, px - p.x),
               reach: Math.max(1, Math.hypot(px - p.x, py - p.y)),
-            };
+            });
           };
           if (near(0, -current.height / 2 - gap * 1.6)) return hold('rotate');
-          if (near(current.width / 2 + gap / 2, current.height / 2 + gap / 2)) return hold('resize');
+          if (near(current.width / 2 + gap / 2, current.height / 2 + gap / 2))
+            return hold('resize');
         }
-        const list = drawn.map((d) => ({ ...read(d.id), id: d.id, width: d.width, height: d.height }));
+        const list = drawn.map((d) => ({
+          ...read(d.id),
+          id: d.id,
+          width: d.width,
+          height: d.height,
+        }));
         // A selected flower keeps hold of touches that land on it, even under other petals.
-        const own = selectedId === null ? null : hitTest(list.filter((n) => n.id === selectedId), px, py);
+        const own =
+          selectedId === null
+            ? null
+            : hitTest(
+                list.filter((n) => n.id === selectedId),
+                px,
+                py,
+              );
         const hit = own ?? hitTest(list, px, py);
-        grabbed.value = hit?.id ?? null;
-        mode.value = hit ? 'move' : 'none';
+        grabbed.set(hit?.id ?? null);
+        mode.set(hit ? 'move' : 'none');
         if (hit) {
-          start.value = { x: hit.x, y: hit.y, rotation: hit.rotation, scale: hit.scale, angle: 0, reach: 1 };
+          start.set({
+            x: hit.x,
+            y: hit.y,
+            rotation: hit.rotation,
+            scale: hit.scale,
+            angle: 0,
+            reach: 1,
+          });
         }
         if ((hit?.id ?? null) !== selectedId) scheduleOnRN(onSelect, hit?.id ?? null);
       })
@@ -163,18 +187,18 @@ export function EditorCanvas({ design, stems, width, selectedId, onSelect, onPla
         if (!node) return;
         const s = start.value;
         if (mode.value === 'move') {
-          node.x.value = clamp(s.x + e.translationX / k, LIMITS.minX, LIMITS.maxX);
-          node.y.value = clamp(s.y + e.translationY / k, LIMITS.minY, LIMITS.maxY);
+          node.x.set(clamp(s.x + e.translationX / k, LIMITS.minX, LIMITS.maxX));
+          node.y.set(clamp(s.y + e.translationY / k, LIMITS.minY, LIMITS.maxY));
           return;
         }
         const dx = e.x / k - s.x;
         const dy = e.y / k - s.y;
         if (mode.value === 'rotate') {
           const turned = s.rotation + ((Math.atan2(dy, dx) - s.angle) * 180) / Math.PI;
-          node.rotation.value = normaliseAngle(turned);
+          node.rotation.set(normaliseAngle(turned));
         } else if (mode.value === 'resize') {
           const next = (s.scale * Math.hypot(dx, dy)) / s.reach;
-          node.scale.value = clamp(next, LIMITS.minScale, LIMITS.maxScale);
+          node.scale.set(clamp(next, LIMITS.minScale, LIMITS.maxScale));
         }
       })
       .onEnd(finish);
@@ -184,7 +208,7 @@ export function EditorCanvas({ design, stems, width, selectedId, onSelect, onPla
       .onUpdate((e) => {
         const node = grabbed.value === null ? undefined : nodes[grabbed.value];
         if (node) {
-          node.scale.value = clamp(start.value.scale * e.scale, LIMITS.minScale, LIMITS.maxScale);
+          node.scale.set(clamp(start.value.scale * e.scale, LIMITS.minScale, LIMITS.maxScale));
         }
       })
       .onEnd(finish);
@@ -194,7 +218,7 @@ export function EditorCanvas({ design, stems, width, selectedId, onSelect, onPla
       .onUpdate((e) => {
         const node = grabbed.value === null ? undefined : nodes[grabbed.value];
         if (node) {
-          node.rotation.value = normaliseAngle(start.value.rotation + (e.rotation * 180) / Math.PI);
+          node.rotation.set(normaliseAngle(start.value.rotation + (e.rotation * 180) / Math.PI));
         }
       })
       .onEnd(finish);
@@ -264,7 +288,12 @@ const Stalk = memo(function Stalk({ drawn, node, k }: PartProps) {
   const upper = useAnimatedStyle(() =>
     segmentStyle(
       upperStem(
-        { x: node.x.value, y: node.y.value, rotation: node.rotation.value, scale: node.scale.value },
+        {
+          x: node.x.value,
+          y: node.y.value,
+          rotation: node.rotation.value,
+          scale: node.scale.value,
+        },
         dx,
         dy,
       ),

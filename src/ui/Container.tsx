@@ -10,7 +10,12 @@ export function Container({ children, maxWidth = layout.maxWidth, style }: Props
   return (
     <View
       style={[
-        { width: '100%', maxWidth: maxWidth + gutter * 2, alignSelf: 'center', paddingHorizontal: gutter },
+        {
+          width: '100%',
+          maxWidth: maxWidth + gutter * 2,
+          alignSelf: 'center',
+          paddingHorizontal: gutter,
+        },
         style,
       ]}
     >

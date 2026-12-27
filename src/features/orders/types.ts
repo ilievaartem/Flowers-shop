@@ -2,7 +2,13 @@ import { z } from 'zod';
 import { bouquetDesignSchema } from '@/features/builder/schema';
 import { DELIVERY_METHODS } from '@/features/checkout/delivery';
 
-export const ORDER_STATUSES = ['received', 'arranging', 'on-the-way', 'delivered', 'cancelled'] as const;
+export const ORDER_STATUSES = [
+  'received',
+  'arranging',
+  'on-the-way',
+  'delivered',
+  'cancelled',
+] as const;
 export type OrderStatus = (typeof ORDER_STATUSES)[number];
 
 export const orderSchema = z.object({

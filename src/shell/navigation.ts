@@ -15,4 +15,4 @@ export function isActive(pathname: string, href: string): boolean {
 
 /** Screens that own the bottom edge of the phone with their own action bar. */
 export const hidesTabs = (pathname: string): boolean =>
-  ['/builder', '/checkout', '/sign-in'].some((p) => isActive(pathname, p));
+  ['/builder', '/checkout'].some((p) => isActive(pathname, p));

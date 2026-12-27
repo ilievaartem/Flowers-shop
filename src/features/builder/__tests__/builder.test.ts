@@ -8,7 +8,6 @@ import {
   duplicateItem,
   emptyDesign,
   placeItem,
-  removeItem,
   reorderItem,
   retie,
   setQuantity,
@@ -53,7 +52,12 @@ describe('design', () => {
     const id = d.items[0]!.id;
     d = placeItem(d, id, { x: 200, y: 300, rotation: 20, scale: 1.2 });
     d = addStem(d, 'daisy', nextId(), stems);
-    expect(d.items.find((i) => i.id === id)).toMatchObject({ x: 200, y: 300, rotation: 20, scale: 1.2 });
+    expect(d.items.find((i) => i.id === id)).toMatchObject({
+      x: 200,
+      y: 300,
+      rotation: 20,
+      scale: 1.2,
+    });
   });
 
   it('retie releases hand-placed stems', () => {
@@ -65,7 +69,12 @@ describe('design', () => {
   it('clamps placement to the canvas', () => {
     const d = build('rose');
     const moved = placeItem(d, d.items[0]!.id, { x: -999, y: 9999, rotation: 725, scale: 99 });
-    expect(moved.items[0]).toMatchObject({ x: LIMITS.minX, y: LIMITS.maxY, scale: LIMITS.maxScale, rotation: 5 });
+    expect(moved.items[0]).toMatchObject({
+      x: LIMITS.minX,
+      y: LIMITS.maxY,
+      scale: LIMITS.maxScale,
+      rotation: 5,
+    });
   });
 
   it('changes quantity both ways and removes the newest first', () => {
@@ -105,8 +114,15 @@ describe('arrange', () => {
 
 describe('pricing', () => {
   it('adds stems, wrap, ribbon and tying', () => {
-    const d = { ...build('rose', 'rose', 'daisy'), wrap: 'kraft' as const, ribbon: 'silk' as const };
-    expect(priceBouquet(d, stems)).toMatchObject({ stemsCents: 1100, totalCents: 1100 + 400 + 300 + 800 });
+    const d = {
+      ...build('rose', 'rose', 'daisy'),
+      wrap: 'kraft' as const,
+      ribbon: 'silk' as const,
+    };
+    expect(priceBouquet(d, stems)).toMatchObject({
+      stemsCents: 1100,
+      totalCents: 1100 + 400 + 300 + 800,
+    });
   });
   it('charges nothing for an empty bouquet', () => {
     expect(priceBouquet(emptyDesign(), stems).totalCents).toBe(0);

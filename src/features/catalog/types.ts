@@ -2,7 +2,15 @@ import { z } from 'zod';
 
 export const CATEGORIES = ['bouquets', 'bunches', 'dried', 'plants'] as const;
 export const OCCASIONS = ['birthday', 'love', 'thanks', 'sympathy', 'home'] as const;
-export const COLOR_FAMILIES = ['white', 'pink', 'red', 'yellow', 'orange', 'purple', 'green'] as const;
+export const COLOR_FAMILIES = [
+  'white',
+  'pink',
+  'red',
+  'yellow',
+  'orange',
+  'purple',
+  'green',
+] as const;
 
 export type Category = (typeof CATEGORIES)[number];
 export type Occasion = (typeof OCCASIONS)[number];

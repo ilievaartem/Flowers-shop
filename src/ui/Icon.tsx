@@ -8,7 +8,9 @@ type Props = { name: IconName; size?: number; color?: string };
 
 /** Always decorative: the control around it carries the accessible name. */
 export function Icon({ name, size = 20, color = colors.ink }: Props) {
-  return <Feather name={name} size={size} color={color} aria-hidden importantForAccessibility="no" />;
+  return (
+    <Feather name={name} size={size} color={color} aria-hidden importantForAccessibility="no" />
+  );
 }
 
 export function HeartIcon({ filled, size = 20 }: { filled: boolean; size?: number }) {

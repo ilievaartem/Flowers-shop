@@ -28,12 +28,10 @@ export function useCanvasWheel(node: NodeValues | undefined, onPlace: (next: Pla
     const onWheel = (event: WheelEvent) => {
       event.preventDefault();
       const delta = event.deltaY || event.deltaX;
-      if (event.shiftKey) node.rotation.value = normaliseAngle(node.rotation.value + delta * 0.08);
+      if (event.shiftKey) node.rotation.set(normaliseAngle(node.rotation.value + delta * 0.08));
       else {
-        node.scale.value = clamp(
-          node.scale.value * Math.exp(-delta * 0.0011),
-          LIMITS.minScale,
-          LIMITS.maxScale,
+        node.scale.set(
+          clamp(node.scale.value * Math.exp(-delta * 0.0011), LIMITS.minScale, LIMITS.maxScale),
         );
       }
       clearTimeout(timer);

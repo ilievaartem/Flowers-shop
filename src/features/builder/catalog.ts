@@ -9,15 +9,51 @@ export type WrapOption = {
 };
 
 export const WRAPS: readonly WrapOption[] = [
-  { id: 'none', name: 'Bare stems', priceCents: 0, colors: { outer: '#FFFFFF', inner: '#FFFFFF', shade: '#DDDDDD' } },
-  { id: 'kraft', name: 'Kraft', priceCents: 400, colors: { outer: '#C49A6C', inner: '#DDBD94', shade: '#8F6A42' } },
-  { id: 'ivory', name: 'Ivory linen', priceCents: 600, colors: { outer: '#EFE8DA', inner: '#FBF7EE', shade: '#C9BFA9' } },
-  { id: 'blush', name: 'Blush', priceCents: 600, colors: { outer: '#E9BFC3', inner: '#F6DDDD', shade: '#C28E96' } },
-  { id: 'sage', name: 'Sage', priceCents: 600, colors: { outer: '#A9B79C', inner: '#CBD5C0', shade: '#78886B' } },
-  { id: 'ink', name: 'Ink', priceCents: 700, colors: { outer: '#39333F', inner: '#6D6574', shade: '#1D1922' } },
+  {
+    id: 'none',
+    name: 'Bare stems',
+    priceCents: 0,
+    colors: { outer: '#FFFFFF', inner: '#FFFFFF', shade: '#DDDDDD' },
+  },
+  {
+    id: 'kraft',
+    name: 'Kraft',
+    priceCents: 400,
+    colors: { outer: '#C49A6C', inner: '#DDBD94', shade: '#8F6A42' },
+  },
+  {
+    id: 'ivory',
+    name: 'Ivory linen',
+    priceCents: 600,
+    colors: { outer: '#EFE8DA', inner: '#FBF7EE', shade: '#C9BFA9' },
+  },
+  {
+    id: 'blush',
+    name: 'Blush',
+    priceCents: 600,
+    colors: { outer: '#E9BFC3', inner: '#F6DDDD', shade: '#C28E96' },
+  },
+  {
+    id: 'sage',
+    name: 'Sage',
+    priceCents: 600,
+    colors: { outer: '#A9B79C', inner: '#CBD5C0', shade: '#78886B' },
+  },
+  {
+    id: 'ink',
+    name: 'Ink',
+    priceCents: 700,
+    colors: { outer: '#39333F', inner: '#6D6574', shade: '#1D1922' },
+  },
 ];
 
-export type RibbonOption = { id: RibbonId; name: string; priceCents: number; color: string; dark: string };
+export type RibbonOption = {
+  id: RibbonId;
+  name: string;
+  priceCents: number;
+  color: string;
+  dark: string;
+};
 
 export const RIBBONS: readonly RibbonOption[] = [
   { id: 'none', name: 'Twine', priceCents: 0, color: '#B99B6B', dark: '#8C7144' },

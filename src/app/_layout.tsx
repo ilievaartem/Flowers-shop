@@ -18,7 +18,8 @@ export { ErrorBoundary } from '@/shell/ErrorScreen';
 export default function RootLayout() {
   const ready = useAppReady();
   const [client] = useState(
-    () => new QueryClient({ defaultOptions: { queries: { retry: 1, refetchOnWindowFocus: false } } }),
+    () =>
+      new QueryClient({ defaultOptions: { queries: { retry: 1, refetchOnWindowFocus: false } } }),
   );
 
   useEffect(() => {

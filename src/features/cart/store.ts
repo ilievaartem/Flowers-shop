@@ -38,7 +38,13 @@ export const useCart = create<CartState>()(
           return {
             lines: [
               ...lines,
-              { type: 'product', id: createId(), productId, variantId, quantity: bounded(quantity) },
+              {
+                type: 'product',
+                id: createId(),
+                productId,
+                variantId,
+                quantity: bounded(quantity),
+              },
             ],
           };
         }),

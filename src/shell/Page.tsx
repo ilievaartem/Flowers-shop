@@ -1,4 +1,4 @@
-import Head from 'expo-router/head';
+import { useIsFocused } from 'expo-router';
 import type { ReactNode } from 'react';
 import { Platform, ScrollView, StyleSheet, View } from 'react-native';
 import { colors, space } from '@/theme/tokens';
@@ -14,15 +14,21 @@ type Props = {
   fixed?: boolean;
 };
 
+/**
+ * React moves these tags into the document head, in the static HTML too.
+ * Covered screens stay mounted in the stack, so only the focused one may set them.
+ */
 export function PageHead({ title, description }: Pick<Props, 'title' | 'description'>) {
-  if (Platform.OS !== 'web') return null;
+  const focused = useIsFocused();
+  if (Platform.OS !== 'web' || !focused) return null;
+  const full = title === 'Anthology' ? 'Anthology, flowers stem by stem' : `${title} · Anthology`;
   return (
-    <Head>
-      <title>{title === 'Anthology' ? 'Anthology, flowers by the stem' : `${title} · Anthology`}</title>
+    <>
+      <title>{full}</title>
+      <meta property="og:title" content={full} />
       {description ? <meta name="description" content={description} /> : null}
       {description ? <meta property="og:description" content={description} /> : null}
-      <meta property="og:title" content={title} />
-    </Head>
+    </>
   );
 }
 

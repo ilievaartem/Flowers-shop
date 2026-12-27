@@ -26,7 +26,10 @@ type Props = Omit<PressableProps, 'children' | 'style'> & {
   ref?: Ref<ComponentRef<typeof View>>;
 };
 
-const face: Record<Tone, { bg: string; hover: string; text: keyof typeof colors; border?: string }> = {
+const face: Record<
+  Tone,
+  { bg: string; hover: string; text: keyof typeof colors; border?: string }
+> = {
   primary: { bg: colors.ink, hover: '#47303F', text: 'onInk' },
   secondary: { bg: 'transparent', hover: colors.mist, text: 'ink', border: colors.ink },
   quiet: { bg: 'transparent', hover: colors.mist, text: 'ink' },

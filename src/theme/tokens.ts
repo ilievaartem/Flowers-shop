@@ -46,4 +46,10 @@ export const motion = {
 } as const;
 
 /** Tints used behind product cut-outs. */
-export const plateTints = [colors.mist, colors.sweetpea, colors.butter, colors.lilac, colors.sky] as const;
+export const plateTints = [
+  colors.mist,
+  colors.sweetpea,
+  colors.butter,
+  colors.lilac,
+  colors.sky,
+] as const;

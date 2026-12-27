@@ -42,7 +42,7 @@ type BuilderState = Source & {
   remove: (id: string, stems: StemMap) => void;
   reorder: (id: string, dir: 'forward' | 'backward') => void;
   retie: (stems: StemMap) => void;
-  useRecipe: (recipe: Recipe, stems: StemMap) => void;
+  applyRecipe: (recipe: Recipe, stems: StemMap) => void;
   clear: () => void;
   setWrap: (wrap: WrapId) => void;
   setRibbon: (ribbon: RibbonId) => void;
@@ -101,7 +101,7 @@ export const useBuilder = create<BuilderState>()(
         remove: (id, stems) => change((d) => removeItem(d, id, stems)),
         reorder: (id, dir) => change((d) => reorderItem(d, id, dir)),
         retie: (stems) => change((d) => retie(d, stems), null),
-        useRecipe: (recipe, stems) => change((d) => fromRecipe(recipe, d, createId, stems), null),
+        applyRecipe: (recipe, stems) => change((d) => fromRecipe(recipe, d, createId, stems), null),
         clear: () => change((d) => (d.items.length ? { ...d, items: [] } : d), null),
         setWrap: (wrap) => change((d) => (d.wrap === wrap ? d : { ...d, wrap })),
         setRibbon: (ribbon) => change((d) => (d.ribbon === ribbon ? d : { ...d, ribbon })),

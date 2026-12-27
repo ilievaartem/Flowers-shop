@@ -73,9 +73,7 @@ export function arrange(items: readonly BouquetItem[], stems: StemMap): BouquetI
     .map((item, order) => ({ item, order }))
     .sort(
       (a, b) =>
-        LAYER[kindOf(a.item)] - LAYER[kindOf(b.item)] ||
-        a.item.y - b.item.y ||
-        a.order - b.order,
+        LAYER[kindOf(a.item)] - LAYER[kindOf(b.item)] || a.item.y - b.item.y || a.order - b.order,
     )
     .map(({ item }) => item);
 }

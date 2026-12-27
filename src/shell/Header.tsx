@@ -1,5 +1,6 @@
+import { PressLink } from '@/ui/PressLink';
 import { Link, usePathname, useRouter, type Href } from 'expo-router';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useCart } from '@/features/cart/store';
 import { useSession } from '@/features/auth/store';
@@ -21,23 +22,22 @@ const NAV: { href: Href; label: string }[] = [
 function BagLink() {
   const count = useCart((s) => s.lines.reduce((n, l) => n + l.quantity, 0));
   return (
-    <Link href="/bag" asChild>
-      <Pressable
-        role="link"
-        aria-label={count === 0 ? 'Bag, empty' : `Bag, ${count} ${count === 1 ? 'item' : 'items'}`}
-        style={(state) => [styles.bag, (state as Interaction).hovered && styles.bagHover]}
-      >
-        <Icon name="shopping-bag" size={18} />
-        <Text variant="label">Bag</Text>
-        {count > 0 ? (
-          <View style={styles.count}>
-            <Text variant="small" color="onInk" style={styles.countText}>
-              {count}
-            </Text>
-          </View>
-        ) : null}
-      </Pressable>
-    </Link>
+    <PressLink
+      href="/bag"
+
+      aria-label={count === 0 ? 'Bag, empty' : `Bag, ${count} ${count === 1 ? 'item' : 'items'}`}
+      style={(state) => [styles.bag, (state as Interaction).hovered && styles.bagHover]}
+    >
+      <Icon name="shopping-bag" size={18} />
+      <Text variant="label">Bag</Text>
+      {count > 0 ? (
+        <View style={styles.count}>
+          <Text variant="small" color="onInk" style={styles.countText}>
+            {count}
+          </Text>
+        </View>
+      ) : null}
+    </PressLink>
   );
 }
 
@@ -57,7 +57,12 @@ export function Header() {
 
   return (
     <View role="banner" style={[styles.header, { paddingTop: insets.top }]}>
-      <View style={[styles.row, { paddingHorizontal: gutter, height: isCompact ? 60 : layout.headerHeight }]}>
+      <View
+        style={[
+          styles.row,
+          { paddingHorizontal: gutter, height: isCompact ? 60 : layout.headerHeight },
+        ]}
+      >
         <View style={styles.side}>
           {nested ? (
             <IconButton
@@ -72,22 +77,21 @@ export function Header() {
         {isCompact ? null : (
           <View role="navigation" aria-label="Main" style={styles.nav}>
             {NAV.map(({ href, label }) => (
-              <Link key={label} href={href} asChild>
-                <Pressable role="link" style={styles.navItem}>
-                  {(state) => (
-                    <Text
-                      variant="label"
-                      style={[
-                        styles.navText,
-                        ((state as Interaction).hovered || (label !== 'Plants' && isActive(pathname, String(href)))) &&
-                          styles.navOn,
-                      ]}
-                    >
-                      {label}
-                    </Text>
-                  )}
-                </Pressable>
-              </Link>
+              <PressLink key={label} href={href} style={styles.navItem}>
+                {(state) => (
+                  <Text
+                    variant="label"
+                    style={[
+                      styles.navText,
+                      ((state as Interaction).hovered ||
+                        (label !== 'Plants' && isActive(pathname, String(href)))) &&
+                        styles.navOn,
+                    ]}
+                  >
+                    {label}
+                  </Text>
+                )}
+              </PressLink>
             ))}
           </View>
         )}
@@ -95,7 +99,7 @@ export function Header() {
           {isCompact ? null : (
             <>
               <IconLink href="/shop?focus=search" label="Search" icon="search" />
-              <IconLink href="/favorites" label="Favourites" icon="heart" />
+              <IconLink href="/favorites" label="Favorites" icon="heart" />
               <IconLink
                 href={signedIn ? '/account' : '/sign-in'}
                 label={signedIn ? 'Your account' : 'Sign in'}
@@ -111,7 +115,12 @@ export function Header() {
 }
 
 const styles = StyleSheet.create({
-  header: { backgroundColor: colors.paper, borderBottomWidth: 1, borderBottomColor: colors.line, zIndex: 10 },
+  header: {
+    backgroundColor: colors.paper,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.line,
+    zIndex: 10,
+  },
   row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   side: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: space.xs },
   end: { justifyContent: 'flex-end' },

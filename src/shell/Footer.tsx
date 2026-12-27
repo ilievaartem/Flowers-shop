@@ -22,7 +22,7 @@ const GROUPS = [
       { href: '/account', label: 'Account' },
       { href: '/orders', label: 'Orders' },
       { href: '/bouquets', label: 'Your bouquets' },
-      { href: '/favorites', label: 'Favourites' },
+      { href: '/favorites', label: 'Favorites' },
     ],
   },
 ] as const;
@@ -73,7 +73,12 @@ export function Footer() {
 }
 
 const styles = StyleSheet.create({
-  footer: { backgroundColor: colors.ink, paddingTop: space.xxl, paddingBottom: space.xl, marginTop: 'auto' },
+  footer: {
+    backgroundColor: colors.ink,
+    paddingTop: space.xxl,
+    paddingBottom: space.xl,
+    marginTop: 'auto',
+  },
   inner: { flexDirection: 'row', justifyContent: 'space-between', gap: space.xxl },
   stack: { flexDirection: 'column', gap: space.xl },
   about: { gap: space.md, maxWidth: 340 },
