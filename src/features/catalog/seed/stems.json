@@ -1,0 +1,408 @@
+[
+  {
+    "id": "red-rose",
+    "name": "Red rose",
+    "latin": "Rosa 'Explorer'",
+    "kind": "focal",
+    "priceCents": 450,
+    "meaning": "Love, plainly said",
+    "width": 172,
+    "attach": {
+      "x": 0.5,
+      "y": 0.6
+    },
+    "stemColor": "#4E6B3A"
+  },
+  {
+    "id": "blush-rose",
+    "name": "Blush rose",
+    "latin": "Rosa 'Pink Avalanche'",
+    "kind": "focal",
+    "priceCents": 450,
+    "meaning": "Gentle admiration",
+    "width": 150,
+    "attach": {
+      "x": 0.441,
+      "y": 0.947
+    },
+    "stemColor": "#5F7F3E"
+  },
+  {
+    "id": "garden-rose",
+    "name": "Garden rose",
+    "latin": "Rosa 'Lady Emma Hamilton'",
+    "kind": "focal",
+    "priceCents": 650,
+    "meaning": "A long friendship",
+    "width": 218,
+    "attach": {
+      "x": 0.5,
+      "y": 0.6
+    },
+    "stemColor": "#5C6B3C"
+  },
+  {
+    "id": "coral-peony",
+    "name": "Coral peony",
+    "latin": "Paeonia 'Coral Charm'",
+    "kind": "focal",
+    "priceCents": 850,
+    "meaning": "Good fortune",
+    "width": 248,
+    "attach": {
+      "x": 0.5,
+      "y": 0.6
+    },
+    "stemColor": "#5B7340"
+  },
+  {
+    "id": "pink-peony",
+    "name": "Pink peony",
+    "latin": "Paeonia 'Bowl of Beauty'",
+    "kind": "focal",
+    "priceCents": 750,
+    "meaning": "A happy marriage",
+    "width": 238,
+    "attach": {
+      "x": 0.5,
+      "y": 0.6
+    },
+    "stemColor": "#5B7340"
+  },
+  {
+    "id": "coral-dahlia",
+    "name": "Coral dahlia",
+    "latin": "Dahlia pinnata",
+    "kind": "focal",
+    "priceCents": 550,
+    "meaning": "Standing your ground",
+    "width": 214,
+    "attach": {
+      "x": 0.5,
+      "y": 0.6
+    },
+    "stemColor": "#66793F"
+  },
+  {
+    "id": "peach-dahlia",
+    "name": "Peach dahlia",
+    "latin": "Dahlia 'Orange Ruby'",
+    "kind": "focal",
+    "priceCents": 550,
+    "meaning": "Warmth",
+    "width": 196,
+    "attach": {
+      "x": 0.5,
+      "y": 0.6
+    },
+    "stemColor": "#66793F"
+  },
+  {
+    "id": "white-dahlia",
+    "name": "White dahlia",
+    "latin": "Dahlia pinnata",
+    "kind": "focal",
+    "priceCents": 600,
+    "meaning": "A fresh start",
+    "width": 236,
+    "attach": {
+      "x": 0.5,
+      "y": 0.6
+    },
+    "stemColor": "#66793F"
+  },
+  {
+    "id": "sunflower",
+    "name": "Sunflower",
+    "latin": "Helianthus annuus",
+    "kind": "focal",
+    "priceCents": 400,
+    "meaning": "Loyalty",
+    "width": 232,
+    "attach": {
+      "x": 0.5,
+      "y": 0.6
+    },
+    "stemColor": "#6E8240"
+  },
+  {
+    "id": "stargazer-lily",
+    "name": "Oriental lily",
+    "latin": "Lilium orientale",
+    "kind": "focal",
+    "priceCents": 700,
+    "meaning": "Ambition",
+    "width": 262,
+    "attach": {
+      "x": 0.5,
+      "y": 0.6
+    },
+    "stemColor": "#55713B"
+  },
+  {
+    "id": "moth-orchid",
+    "name": "Moth orchid",
+    "latin": "Phalaenopsis amabilis",
+    "kind": "focal",
+    "priceCents": 950,
+    "meaning": "Refinement",
+    "width": 236,
+    "attach": {
+      "x": 0.5,
+      "y": 0.6
+    },
+    "stemColor": "#5E6F45"
+  },
+  {
+    "id": "bearded-iris",
+    "name": "Bearded iris",
+    "latin": "Iris germanica",
+    "kind": "focal",
+    "priceCents": 500,
+    "meaning": "Good news",
+    "width": 204,
+    "attach": {
+      "x": 0.451,
+      "y": 0.952
+    },
+    "stemColor": "#7E9A4C"
+  },
+  {
+    "id": "flame-tulip",
+    "name": "Flame tulip",
+    "latin": "Tulipa gesneriana",
+    "kind": "accent",
+    "priceCents": 350,
+    "meaning": "Open-heartedness",
+    "width": 112,
+    "attach": {
+      "x": 0.376,
+      "y": 0.942
+    },
+    "stemColor": "#6C8656"
+  },
+  {
+    "id": "freesia",
+    "name": "Freesia",
+    "latin": "Freesia refracta",
+    "kind": "accent",
+    "priceCents": 380,
+    "meaning": "Trust",
+    "width": 178,
+    "attach": {
+      "x": 0.407,
+      "y": 0.952
+    },
+    "stemColor": "#6A7F3F"
+  },
+  {
+    "id": "cape-daisy",
+    "name": "Cape daisy",
+    "latin": "Osteospermum ecklonis",
+    "kind": "accent",
+    "priceCents": 300,
+    "meaning": "Innocence",
+    "width": 170,
+    "attach": {
+      "x": 0.5,
+      "y": 0.6
+    },
+    "stemColor": "#4F6B38"
+  },
+  {
+    "id": "violet-daisy",
+    "name": "Violet daisy",
+    "latin": "Osteospermum jucundum",
+    "kind": "accent",
+    "priceCents": 300,
+    "meaning": "Daydreaming",
+    "width": 166,
+    "attach": {
+      "x": 0.486,
+      "y": 0.948
+    },
+    "stemColor": "#C2A651"
+  },
+  {
+    "id": "billy-button",
+    "name": "Billy button",
+    "latin": "Craspedia globosa",
+    "kind": "accent",
+    "priceCents": 250,
+    "meaning": "Good health",
+    "width": 92,
+    "attach": {
+      "x": 0.5,
+      "y": 0.6
+    },
+    "stemColor": "#8E9A5B"
+  },
+  {
+    "id": "blue-heronsbill",
+    "name": "Blue heronsbill",
+    "latin": "Erodium crinitum",
+    "kind": "filler",
+    "priceCents": 220,
+    "meaning": "Quiet constancy",
+    "width": 112,
+    "attach": {
+      "x": 0.204,
+      "y": 0.952
+    },
+    "stemColor": "#7C6B4A"
+  },
+  {
+    "id": "white-clover",
+    "name": "White clover",
+    "latin": "Trifolium repens",
+    "kind": "filler",
+    "priceCents": 160,
+    "meaning": "Think of me",
+    "width": 104,
+    "attach": {
+      "x": 0.712,
+      "y": 0.952
+    },
+    "stemColor": "#4C7A33"
+  },
+  {
+    "id": "chrysanthemum",
+    "name": "Spray chrysanthemum",
+    "latin": "Chrysanthemum morifolium",
+    "kind": "filler",
+    "priceCents": 280,
+    "meaning": "Cheerfulness",
+    "width": 148,
+    "attach": {
+      "x": 0.5,
+      "y": 0.6
+    },
+    "stemColor": "#59713D"
+  },
+  {
+    "id": "waxflower",
+    "name": "Waxflower",
+    "latin": "Western Australian native",
+    "kind": "filler",
+    "priceCents": 260,
+    "meaning": "Lasting love",
+    "width": 150,
+    "attach": {
+      "x": 0.493,
+      "y": 0.952
+    },
+    "stemColor": "#6B6A3C"
+  },
+  {
+    "id": "redshank",
+    "name": "Redshank",
+    "latin": "Persicaria maculosa",
+    "kind": "filler",
+    "priceCents": 200,
+    "meaning": "Restoration",
+    "width": 168,
+    "attach": {
+      "x": 0.486,
+      "y": 0.948
+    },
+    "stemColor": "#6B7C45"
+  },
+  {
+    "id": "fern",
+    "name": "Fern",
+    "latin": "Polypodiopsida",
+    "kind": "greenery",
+    "priceCents": 180,
+    "meaning": "Sincerity",
+    "width": 196,
+    "attach": {
+      "x": 0.449,
+      "y": 0.95
+    },
+    "stemColor": "#6E8A3C"
+  },
+  {
+    "id": "eucalyptus",
+    "name": "Silver eucalyptus",
+    "latin": "Eucalyptus cinerea",
+    "kind": "greenery",
+    "priceCents": 240,
+    "meaning": "Protection",
+    "width": 218,
+    "attach": {
+      "x": 0.2,
+      "y": 0.952
+    },
+    "stemColor": "#8B8A72"
+  },
+  {
+    "id": "long-leaf",
+    "name": "Long-leaf branch",
+    "latin": "Studio foliage",
+    "kind": "greenery",
+    "priceCents": 160,
+    "meaning": "Steadiness",
+    "width": 262,
+    "attach": {
+      "x": 0.47,
+      "y": 0.952
+    },
+    "stemColor": "#5B5A35"
+  },
+  {
+    "id": "fine-leaf",
+    "name": "Fine-leaf branch",
+    "latin": "Studio foliage",
+    "kind": "greenery",
+    "priceCents": 160,
+    "meaning": "Ease",
+    "width": 250,
+    "attach": {
+      "x": 0.802,
+      "y": 0.952
+    },
+    "stemColor": "#5B5A35"
+  },
+  {
+    "id": "golden-poplar",
+    "name": "Golden poplar",
+    "latin": "Populus",
+    "kind": "decor",
+    "priceCents": 320,
+    "meaning": "Autumn light",
+    "width": 250,
+    "attach": {
+      "x": 0.513,
+      "y": 0.952
+    },
+    "stemColor": "#7A6646"
+  },
+  {
+    "id": "teasel",
+    "name": "Dried teasel",
+    "latin": "Dipsacus laciniatus",
+    "kind": "decor",
+    "priceCents": 260,
+    "meaning": "Patience",
+    "width": 142,
+    "attach": {
+      "x": 0.383,
+      "y": 0.952
+    },
+    "stemColor": "#A8814A"
+  },
+  {
+    "id": "feather",
+    "name": "White feather",
+    "latin": "Goose, naturally shed",
+    "kind": "decor",
+    "priceCents": 220,
+    "meaning": "Lightness",
+    "width": 116,
+    "attach": {
+      "x": 0.413,
+      "y": 0.952
+    },
+    "stemColor": "#D8D3CC"
+  }
+]

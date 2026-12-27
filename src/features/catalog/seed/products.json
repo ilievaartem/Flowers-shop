@@ -1,0 +1,1107 @@
+[
+  {
+    "id": "evening-paper",
+    "slug": "evening-paper",
+    "name": "Evening Paper",
+    "latin": "Rosa, Dianthus, Polypodium",
+    "category": "bouquets",
+    "tagline": "Apricot roses in blush paper",
+    "description": "Apricot roses and white carnations against dark fern, rolled in heavy blush paper the way market florists used to. It looks its best by lamplight.",
+    "contains": [
+      "Apricot rose",
+      "White carnation",
+      "Fern",
+      "Eucalyptus"
+    ],
+    "care": "Trim two centimetres off each stem at an angle, strip any leaves below the waterline and change the water every other day. Keep away from direct sun and ripening fruit.",
+    "colors": [
+      "orange",
+      "white",
+      "green"
+    ],
+    "occasions": [
+      "birthday",
+      "love",
+      "thanks"
+    ],
+    "image": "evening-paper",
+    "variants": [
+      {
+        "id": "evening-paper-classic",
+        "label": "Classic",
+        "detail": "about 18 stems",
+        "priceCents": 6200
+      },
+      {
+        "id": "evening-paper-generous",
+        "label": "Generous",
+        "detail": "about 28 stems",
+        "priceCents": 8600
+      },
+      {
+        "id": "evening-paper-grand",
+        "label": "Grand",
+        "detail": "about 45 stems",
+        "priceCents": 12400
+      }
+    ],
+    "isNew": true,
+    "inStock": true,
+    "popularity": 98,
+    "addedOn": "2026-12-14"
+  },
+  {
+    "id": "orchard-row",
+    "slug": "orchard-row",
+    "name": "Orchard Row",
+    "latin": "Paeonia, Dianthus, Olea",
+    "category": "bouquets",
+    "tagline": "Peonies, carnations and olive, jug-ready",
+    "description": "Our studio bouquet, named for the street we work on. Loose pink peonies, crimson carnations and a few arms of olive, cut to sit straight in a jug.",
+    "contains": [
+      "Pink peony",
+      "Crimson carnation",
+      "White stock",
+      "Olive"
+    ],
+    "care": "Trim two centimetres off each stem at an angle, strip any leaves below the waterline and change the water every other day. Keep away from direct sun and ripening fruit.",
+    "colors": [
+      "pink",
+      "red",
+      "white"
+    ],
+    "occasions": [
+      "birthday",
+      "thanks",
+      "home"
+    ],
+    "image": "orchard-row",
+    "variants": [
+      {
+        "id": "orchard-row-classic",
+        "label": "Classic",
+        "detail": "about 18 stems",
+        "priceCents": 6800
+      },
+      {
+        "id": "orchard-row-generous",
+        "label": "Generous",
+        "detail": "about 28 stems",
+        "priceCents": 9400
+      },
+      {
+        "id": "orchard-row-grand",
+        "label": "Grand",
+        "detail": "about 45 stems",
+        "priceCents": 13600
+      }
+    ],
+    "isNew": false,
+    "inStock": true,
+    "popularity": 95,
+    "addedOn": "2026-11-02"
+  },
+  {
+    "id": "ember",
+    "slug": "ember",
+    "name": "Ember",
+    "latin": "Rosa",
+    "category": "bouquets",
+    "tagline": "Cream roses with one hot coal",
+    "description": "A tight dome of cream roses, warmed from inside by coral ones that open a day later. Small, dense and heavier than it looks.",
+    "contains": [
+      "Cream rose",
+      "Coral rose",
+      "Salal"
+    ],
+    "care": "Trim two centimetres off each stem at an angle, strip any leaves below the waterline and change the water every other day. Keep away from direct sun and ripening fruit.",
+    "colors": [
+      "orange",
+      "white"
+    ],
+    "occasions": [
+      "love",
+      "birthday"
+    ],
+    "image": "ember",
+    "variants": [
+      {
+        "id": "ember-classic",
+        "label": "Classic",
+        "detail": "about 18 stems",
+        "priceCents": 7200
+      },
+      {
+        "id": "ember-generous",
+        "label": "Generous",
+        "detail": "about 28 stems",
+        "priceCents": 9800
+      },
+      {
+        "id": "ember-grand",
+        "label": "Grand",
+        "detail": "about 45 stems",
+        "priceCents": 14200
+      }
+    ],
+    "isNew": false,
+    "inStock": true,
+    "popularity": 88,
+    "addedOn": "2026-10-20"
+  },
+  {
+    "id": "first-dance",
+    "slug": "first-dance",
+    "name": "First Dance",
+    "latin": "Eustoma, Hydrangea, Rosa",
+    "category": "bouquets",
+    "tagline": "Lisianthus, hydrangea and spray roses",
+    "description": "Soft pinks and creams with green hydrangea underneath. Made for weddings, ordered mostly for Tuesdays.",
+    "contains": [
+      "Lisianthus",
+      "Green hydrangea",
+      "Spray rose",
+      "Astrantia"
+    ],
+    "care": "Trim two centimetres off each stem at an angle, strip any leaves below the waterline and change the water every other day. Keep away from direct sun and ripening fruit.",
+    "colors": [
+      "pink",
+      "white",
+      "green"
+    ],
+    "occasions": [
+      "love",
+      "thanks"
+    ],
+    "image": "first-dance",
+    "variants": [
+      {
+        "id": "first-dance-classic",
+        "label": "Classic",
+        "detail": "about 18 stems",
+        "priceCents": 7400
+      },
+      {
+        "id": "first-dance-generous",
+        "label": "Generous",
+        "detail": "about 28 stems",
+        "priceCents": 10200
+      },
+      {
+        "id": "first-dance-grand",
+        "label": "Grand",
+        "detail": "about 45 stems",
+        "priceCents": 14800
+      }
+    ],
+    "isNew": false,
+    "inStock": true,
+    "popularity": 84,
+    "addedOn": "2026-09-18"
+  },
+  {
+    "id": "blue-hour",
+    "slug": "blue-hour",
+    "name": "Blue Hour",
+    "latin": "Vanda, Daucus, Eucalyptus",
+    "category": "bouquets",
+    "tagline": "Violet orchids in silver foliage",
+    "description": "Violet vanda orchids caught in wild carrot, thistle and silver eucalyptus. The coolest bouquet we make, and the longest lasting.",
+    "contains": [
+      "Vanda orchid",
+      "Wild carrot",
+      "Thistle",
+      "Silver eucalyptus"
+    ],
+    "care": "Trim two centimetres off each stem at an angle, strip any leaves below the waterline and change the water every other day. Keep away from direct sun and ripening fruit.",
+    "colors": [
+      "purple",
+      "green"
+    ],
+    "occasions": [
+      "birthday",
+      "home"
+    ],
+    "image": "blue-hour",
+    "variants": [
+      {
+        "id": "blue-hour-classic",
+        "label": "Classic",
+        "detail": "about 18 stems",
+        "priceCents": 8200
+      },
+      {
+        "id": "blue-hour-generous",
+        "label": "Generous",
+        "detail": "about 28 stems",
+        "priceCents": 11600
+      },
+      {
+        "id": "blue-hour-grand",
+        "label": "Grand",
+        "detail": "about 45 stems",
+        "priceCents": 16800
+      }
+    ],
+    "isNew": true,
+    "inStock": true,
+    "popularity": 80,
+    "addedOn": "2026-12-01"
+  },
+  {
+    "id": "raspberry-fool",
+    "slug": "raspberry-fool",
+    "name": "Raspberry Fool",
+    "latin": "Rosa, Eustoma, Veronica",
+    "category": "bouquets",
+    "tagline": "Pink on pink, with green edges",
+    "description": "Garden roses, lisianthus and veronica in every pink we could find that week, loosened with trailing jasmine.",
+    "contains": [
+      "Garden rose",
+      "Lisianthus",
+      "Veronica",
+      "Jasmine"
+    ],
+    "care": "Trim two centimetres off each stem at an angle, strip any leaves below the waterline and change the water every other day. Keep away from direct sun and ripening fruit.",
+    "colors": [
+      "pink",
+      "green"
+    ],
+    "occasions": [
+      "birthday",
+      "love"
+    ],
+    "image": "raspberry-fool",
+    "variants": [
+      {
+        "id": "raspberry-fool-classic",
+        "label": "Classic",
+        "detail": "about 18 stems",
+        "priceCents": 6900
+      },
+      {
+        "id": "raspberry-fool-generous",
+        "label": "Generous",
+        "detail": "about 28 stems",
+        "priceCents": 9500
+      },
+      {
+        "id": "raspberry-fool-grand",
+        "label": "Grand",
+        "detail": "about 45 stems",
+        "priceCents": 13800
+      }
+    ],
+    "isNew": false,
+    "inStock": true,
+    "popularity": 86,
+    "addedOn": "2026-08-30"
+  },
+  {
+    "id": "harvest-table",
+    "slug": "harvest-table",
+    "name": "Harvest Table",
+    "latin": "Dahlia, Sorbus, Rosa",
+    "category": "bouquets",
+    "tagline": "Dahlias, rowan berries, dark leaves",
+    "description": "One enormous orange dahlia holds court over rowan berries, pink spray roses and copper beech. Only while dahlias last.",
+    "contains": [
+      "Orange dahlia",
+      "Rowan berry",
+      "Spray rose",
+      "Copper beech"
+    ],
+    "care": "Trim two centimetres off each stem at an angle, strip any leaves below the waterline and change the water every other day. Keep away from direct sun and ripening fruit.",
+    "colors": [
+      "orange",
+      "pink",
+      "green"
+    ],
+    "occasions": [
+      "home",
+      "thanks"
+    ],
+    "image": "harvest-table",
+    "variants": [
+      {
+        "id": "harvest-table-classic",
+        "label": "Classic",
+        "detail": "about 18 stems",
+        "priceCents": 7600
+      },
+      {
+        "id": "harvest-table-generous",
+        "label": "Generous",
+        "detail": "about 28 stems",
+        "priceCents": 10400
+      },
+      {
+        "id": "harvest-table-grand",
+        "label": "Grand",
+        "detail": "about 45 stems",
+        "priceCents": 15200
+      }
+    ],
+    "isNew": false,
+    "inStock": true,
+    "popularity": 78,
+    "addedOn": "2026-09-05"
+  },
+  {
+    "id": "jam-jar-meadow",
+    "slug": "jam-jar-meadow",
+    "name": "Jam Jar Meadow",
+    "latin": "Cosmos, Centaurea, Ranunculus",
+    "category": "bouquets",
+    "tagline": "A small wild handful, jar included",
+    "description": "Cosmos, cornflowers and buttercups gathered loosely and sent in a burlap-wrapped jar. Put it straight on the table.",
+    "contains": [
+      "Cosmos",
+      "Cornflower",
+      "Buttercup",
+      "Statice"
+    ],
+    "care": "Trim two centimetres off each stem at an angle, strip any leaves below the waterline and change the water every other day. Keep away from direct sun and ripening fruit.",
+    "colors": [
+      "pink",
+      "yellow",
+      "purple"
+    ],
+    "occasions": [
+      "thanks",
+      "home"
+    ],
+    "image": "jam-jar-meadow",
+    "variants": [
+      {
+        "id": "jam-jar-meadow-one",
+        "label": "One jar",
+        "detail": "",
+        "priceCents": 3600
+      },
+      {
+        "id": "jam-jar-meadow-two",
+        "label": "Two jars",
+        "detail": "",
+        "priceCents": 6600
+      },
+      {
+        "id": "jam-jar-meadow-five",
+        "label": "Five jars",
+        "detail": "for a long table",
+        "priceCents": 14500
+      }
+    ],
+    "isNew": true,
+    "inStock": true,
+    "popularity": 90,
+    "addedOn": "2026-11-22"
+  },
+  {
+    "id": "woodland-roses",
+    "slug": "woodland-roses",
+    "name": "Woodland Roses",
+    "latin": "Rosa, Eucalyptus",
+    "category": "bouquets",
+    "tagline": "Shell-pink roses and eucalyptus",
+    "description": "Shell-pink roses, waxflower and soft grey eucalyptus, tied low so it nestles into a wide vase.",
+    "contains": [
+      "Shell-pink rose",
+      "Waxflower",
+      "Eucalyptus"
+    ],
+    "care": "Trim two centimetres off each stem at an angle, strip any leaves below the waterline and change the water every other day. Keep away from direct sun and ripening fruit.",
+    "colors": [
+      "pink",
+      "white",
+      "green"
+    ],
+    "occasions": [
+      "love",
+      "sympathy"
+    ],
+    "image": "woodland-roses",
+    "variants": [
+      {
+        "id": "woodland-roses-classic",
+        "label": "Classic",
+        "detail": "about 18 stems",
+        "priceCents": 6400
+      },
+      {
+        "id": "woodland-roses-generous",
+        "label": "Generous",
+        "detail": "about 28 stems",
+        "priceCents": 8900
+      },
+      {
+        "id": "woodland-roses-grand",
+        "label": "Grand",
+        "detail": "about 45 stems",
+        "priceCents": 12900
+      }
+    ],
+    "isNew": false,
+    "inStock": true,
+    "popularity": 74,
+    "addedOn": "2026-07-12"
+  },
+  {
+    "id": "white-night",
+    "slug": "white-night",
+    "name": "White Night",
+    "latin": "Ranunculus, Rosa, Olea",
+    "category": "bouquets",
+    "tagline": "Cream blooms, gold foliage, no fuss",
+    "description": "Cream ranunculus and roses among olive and autumn oak. Calm enough for a difficult day and handsome enough for a good one.",
+    "contains": [
+      "Cream ranunculus",
+      "White rose",
+      "Olive",
+      "Autumn oak"
+    ],
+    "care": "Trim two centimetres off each stem at an angle, strip any leaves below the waterline and change the water every other day. Keep away from direct sun and ripening fruit.",
+    "colors": [
+      "white",
+      "green"
+    ],
+    "occasions": [
+      "sympathy",
+      "love"
+    ],
+    "image": "white-night",
+    "variants": [
+      {
+        "id": "white-night-classic",
+        "label": "Classic",
+        "detail": "about 18 stems",
+        "priceCents": 7800
+      },
+      {
+        "id": "white-night-generous",
+        "label": "Generous",
+        "detail": "about 28 stems",
+        "priceCents": 10900
+      },
+      {
+        "id": "white-night-grand",
+        "label": "Grand",
+        "detail": "about 45 stems",
+        "priceCents": 15900
+      }
+    ],
+    "isNew": false,
+    "inStock": true,
+    "popularity": 82,
+    "addedOn": "2026-10-08"
+  },
+  {
+    "id": "yellow-tulips",
+    "slug": "yellow-tulips",
+    "name": "Yellow Tulips",
+    "latin": "Tulipa gesneriana",
+    "category": "bunches",
+    "tagline": "Still growing after you cut them",
+    "description": "Tulips keep stretching towards the light in the vase, so the bunch you have on Friday is not the bunch you were given on Monday.",
+    "contains": [
+      "Yellow tulip"
+    ],
+    "care": "Trim two centimetres off each stem at an angle, strip any leaves below the waterline and change the water every other day. Keep away from direct sun and ripening fruit.",
+    "colors": [
+      "yellow"
+    ],
+    "occasions": [
+      "birthday",
+      "thanks",
+      "home"
+    ],
+    "image": "yellow-tulips",
+    "variants": [
+      {
+        "id": "yellow-tulips-10",
+        "label": "10 stems",
+        "detail": "",
+        "priceCents": 2600
+      },
+      {
+        "id": "yellow-tulips-20",
+        "label": "20 stems",
+        "detail": "",
+        "priceCents": 4800
+      },
+      {
+        "id": "yellow-tulips-40",
+        "label": "40 stems",
+        "detail": "",
+        "priceCents": 8800
+      }
+    ],
+    "isNew": true,
+    "inStock": true,
+    "popularity": 92,
+    "addedOn": "2026-12-10"
+  },
+  {
+    "id": "market-tulips",
+    "slug": "market-tulips",
+    "name": "Market Tulips",
+    "latin": "Tulipa gesneriana",
+    "category": "bunches",
+    "tagline": "Every colour on the stall",
+    "description": "Whatever came in that morning, mixed: white, coral, plum, magenta and the odd yellow.",
+    "contains": [
+      "Mixed tulips"
+    ],
+    "care": "Trim two centimetres off each stem at an angle, strip any leaves below the waterline and change the water every other day. Keep away from direct sun and ripening fruit.",
+    "colors": [
+      "pink",
+      "red",
+      "white",
+      "purple"
+    ],
+    "occasions": [
+      "birthday",
+      "home"
+    ],
+    "image": "market-tulips",
+    "variants": [
+      {
+        "id": "market-tulips-15",
+        "label": "15 stems",
+        "detail": "",
+        "priceCents": 3400
+      },
+      {
+        "id": "market-tulips-30",
+        "label": "30 stems",
+        "detail": "",
+        "priceCents": 6200
+      },
+      {
+        "id": "market-tulips-60",
+        "label": "60 stems",
+        "detail": "",
+        "priceCents": 11400
+      }
+    ],
+    "isNew": false,
+    "inStock": true,
+    "popularity": 89,
+    "addedOn": "2026-12-05"
+  },
+  {
+    "id": "farmhouse-peonies",
+    "slug": "farmhouse-peonies",
+    "name": "Farmhouse Peonies",
+    "latin": "Paeonia lactiflora",
+    "category": "bunches",
+    "tagline": "Tight buds that open like a sigh",
+    "description": "Sent in bud so you get the whole performance. Expect them to double in size by the third day.",
+    "contains": [
+      "Pink peony"
+    ],
+    "care": "Trim two centimetres off each stem at an angle, strip any leaves below the waterline and change the water every other day. Keep away from direct sun and ripening fruit.",
+    "colors": [
+      "pink"
+    ],
+    "occasions": [
+      "love",
+      "birthday"
+    ],
+    "image": "farmhouse-peonies",
+    "variants": [
+      {
+        "id": "farmhouse-peonies-5",
+        "label": "5 stems",
+        "detail": "",
+        "priceCents": 4200
+      },
+      {
+        "id": "farmhouse-peonies-10",
+        "label": "10 stems",
+        "detail": "",
+        "priceCents": 7900
+      },
+      {
+        "id": "farmhouse-peonies-20",
+        "label": "20 stems",
+        "detail": "",
+        "priceCents": 14900
+      }
+    ],
+    "isNew": false,
+    "inStock": true,
+    "popularity": 93,
+    "addedOn": "2026-06-01"
+  },
+  {
+    "id": "cloud-peonies",
+    "slug": "cloud-peonies",
+    "name": "Cloud Peonies",
+    "latin": "Paeonia lactiflora",
+    "category": "bunches",
+    "tagline": "Cream and blush, fully double",
+    "description": "A paler mix than our farmhouse bunch: cream, shell and the lightest pink, with their leaves left on.",
+    "contains": [
+      "Cream peony",
+      "Blush peony"
+    ],
+    "care": "Trim two centimetres off each stem at an angle, strip any leaves below the waterline and change the water every other day. Keep away from direct sun and ripening fruit.",
+    "colors": [
+      "white",
+      "pink"
+    ],
+    "occasions": [
+      "love",
+      "sympathy"
+    ],
+    "image": "cloud-peonies",
+    "variants": [
+      {
+        "id": "cloud-peonies-5",
+        "label": "5 stems",
+        "detail": "",
+        "priceCents": 4600
+      },
+      {
+        "id": "cloud-peonies-10",
+        "label": "10 stems",
+        "detail": "",
+        "priceCents": 8600
+      },
+      {
+        "id": "cloud-peonies-20",
+        "label": "20 stems",
+        "detail": "",
+        "priceCents": 16200
+      }
+    ],
+    "isNew": false,
+    "inStock": true,
+    "popularity": 76,
+    "addedOn": "2026-06-10"
+  },
+  {
+    "id": "chamomile",
+    "slug": "chamomile",
+    "name": "Chamomile",
+    "latin": "Matricaria chamomilla",
+    "category": "bunches",
+    "tagline": "The cheapest good mood we sell",
+    "description": "A generous fistful of field chamomile. Smells faintly of apples, and dries well if you forget about it.",
+    "contains": [
+      "Chamomile"
+    ],
+    "care": "Trim two centimetres off each stem at an angle, strip any leaves below the waterline and change the water every other day. Keep away from direct sun and ripening fruit.",
+    "colors": [
+      "white",
+      "yellow"
+    ],
+    "occasions": [
+      "thanks",
+      "home"
+    ],
+    "image": "chamomile",
+    "variants": [
+      {
+        "id": "chamomile-one",
+        "label": "One bunch",
+        "detail": "",
+        "priceCents": 1800
+      },
+      {
+        "id": "chamomile-three",
+        "label": "Three bunches",
+        "detail": "",
+        "priceCents": 4800
+      }
+    ],
+    "isNew": false,
+    "inStock": true,
+    "popularity": 87,
+    "addedOn": "2026-08-02"
+  },
+  {
+    "id": "ranunculus",
+    "slug": "ranunculus",
+    "name": "Picotee Ranunculus",
+    "latin": "Ranunculus asiaticus",
+    "category": "bunches",
+    "tagline": "White petals with an ink-drawn edge",
+    "description": "Paper-thin petals, each with a fine plum margin, as if someone went round them with a pen.",
+    "contains": [
+      "Picotee ranunculus"
+    ],
+    "care": "Trim two centimetres off each stem at an angle, strip any leaves below the waterline and change the water every other day. Keep away from direct sun and ripening fruit.",
+    "colors": [
+      "white",
+      "purple"
+    ],
+    "occasions": [
+      "love",
+      "home"
+    ],
+    "image": "ranunculus",
+    "variants": [
+      {
+        "id": "ranunculus-10",
+        "label": "10 stems",
+        "detail": "",
+        "priceCents": 3800
+      },
+      {
+        "id": "ranunculus-20",
+        "label": "20 stems",
+        "detail": "",
+        "priceCents": 7200
+      },
+      {
+        "id": "ranunculus-40",
+        "label": "40 stems",
+        "detail": "",
+        "priceCents": 13600
+      }
+    ],
+    "isNew": true,
+    "inStock": true,
+    "popularity": 81,
+    "addedOn": "2026-12-18"
+  },
+  {
+    "id": "gerbera",
+    "slug": "gerbera",
+    "name": "Gerbera and Berries",
+    "latin": "Gerbera jamesonii, Hypericum",
+    "category": "bunches",
+    "tagline": "Raspberry-ripple gerbera",
+    "description": "Striped pink gerbera with dark hypericum berries for company. Straight-backed and cheerful.",
+    "contains": [
+      "Pink gerbera",
+      "Hypericum"
+    ],
+    "care": "Trim two centimetres off each stem at an angle, strip any leaves below the waterline and change the water every other day. Keep away from direct sun and ripening fruit.",
+    "colors": [
+      "pink",
+      "green"
+    ],
+    "occasions": [
+      "birthday",
+      "thanks"
+    ],
+    "image": "gerbera",
+    "variants": [
+      {
+        "id": "gerbera-8",
+        "label": "8 stems",
+        "detail": "",
+        "priceCents": 3200
+      },
+      {
+        "id": "gerbera-16",
+        "label": "16 stems",
+        "detail": "",
+        "priceCents": 5900
+      },
+      {
+        "id": "gerbera-32",
+        "label": "32 stems",
+        "detail": "",
+        "priceCents": 10900
+      }
+    ],
+    "isNew": false,
+    "inStock": true,
+    "popularity": 70,
+    "addedOn": "2026-05-20"
+  },
+  {
+    "id": "billy-buttons",
+    "slug": "billy-buttons",
+    "name": "Billy Buttons",
+    "latin": "Craspedia globosa",
+    "category": "dried",
+    "tagline": "Small yellow full stops",
+    "description": "Perfect yellow spheres on bare stems. They dry exactly as they are and stay that way for years.",
+    "contains": [
+      "Craspedia"
+    ],
+    "care": "Keep dry and out of strong sunlight. Dust now and then with a hairdryer on its coolest setting. No water, ever.",
+    "colors": [
+      "yellow"
+    ],
+    "occasions": [
+      "home",
+      "thanks"
+    ],
+    "image": "billy-buttons",
+    "variants": [
+      {
+        "id": "billy-buttons-10",
+        "label": "10 stems",
+        "detail": "",
+        "priceCents": 2200
+      },
+      {
+        "id": "billy-buttons-20",
+        "label": "20 stems",
+        "detail": "",
+        "priceCents": 4000
+      },
+      {
+        "id": "billy-buttons-40",
+        "label": "40 stems",
+        "detail": "",
+        "priceCents": 7400
+      }
+    ],
+    "isNew": false,
+    "inStock": true,
+    "popularity": 79,
+    "addedOn": "2026-04-14"
+  },
+  {
+    "id": "blue-mist",
+    "slug": "blue-mist",
+    "name": "Blue Mist",
+    "latin": "Gypsophila paniculata",
+    "category": "dried",
+    "tagline": "Gypsophila, dyed a deep sea blue",
+    "description": "A cloud of dried gypsophila tinted blue-green and folded into white tissue. Ready to stand in an empty vase.",
+    "contains": [
+      "Dyed gypsophila"
+    ],
+    "care": "Keep dry and out of strong sunlight. Dust now and then with a hairdryer on its coolest setting. No water, ever.",
+    "colors": [
+      "green",
+      "white"
+    ],
+    "occasions": [
+      "home",
+      "birthday"
+    ],
+    "image": "blue-mist",
+    "variants": [
+      {
+        "id": "blue-mist-one",
+        "label": "One bunch",
+        "detail": "",
+        "priceCents": 3400
+      },
+      {
+        "id": "blue-mist-two",
+        "label": "Two bunches",
+        "detail": "",
+        "priceCents": 6200
+      }
+    ],
+    "isNew": false,
+    "inStock": true,
+    "popularity": 72,
+    "addedOn": "2026-11-28"
+  },
+  {
+    "id": "copper-field",
+    "slug": "copper-field",
+    "name": "Copper Field",
+    "latin": "Protea, Lilium, Phragmites",
+    "category": "dried",
+    "tagline": "Rust, bark and old lace",
+    "description": "Dried protea and reed with bleached lilies, in the colours of a field after the harvest. No two are quite alike.",
+    "contains": [
+      "Dried protea",
+      "Bleached lily",
+      "Reed"
+    ],
+    "care": "Keep dry and out of strong sunlight. Dust now and then with a hairdryer on its coolest setting. No water, ever.",
+    "colors": [
+      "orange",
+      "white"
+    ],
+    "occasions": [
+      "home",
+      "sympathy"
+    ],
+    "image": "copper-field",
+    "variants": [
+      {
+        "id": "copper-field-classic",
+        "label": "Classic",
+        "detail": "about 18 stems",
+        "priceCents": 5800
+      },
+      {
+        "id": "copper-field-generous",
+        "label": "Generous",
+        "detail": "about 28 stems",
+        "priceCents": 8200
+      },
+      {
+        "id": "copper-field-grand",
+        "label": "Grand",
+        "detail": "about 45 stems",
+        "priceCents": 11900
+      }
+    ],
+    "isNew": false,
+    "inStock": true,
+    "popularity": 68,
+    "addedOn": "2026-10-30"
+  },
+  {
+    "id": "haworthia",
+    "slug": "haworthia",
+    "name": "Desk Haworthia",
+    "latin": "Haworthiopsis attenuata",
+    "category": "plants",
+    "tagline": "Thrives on being forgotten",
+    "description": "A striped little succulent in a charcoal pot. Comfortable on a desk, untroubled by holidays.",
+    "contains": [
+      "Haworthia",
+      "Charcoal pot"
+    ],
+    "care": "Bright, indirect light. Water when the top of the soil is dry to the touch, then let it drain fully.",
+    "colors": [
+      "green"
+    ],
+    "occasions": [
+      "home",
+      "thanks"
+    ],
+    "image": "haworthia",
+    "variants": [
+      {
+        "id": "haworthia-one",
+        "label": "With pot",
+        "detail": "9 cm",
+        "priceCents": 2400
+      },
+      {
+        "id": "haworthia-pair",
+        "label": "A pair",
+        "detail": "9 cm each",
+        "priceCents": 4400
+      }
+    ],
+    "isNew": false,
+    "inStock": true,
+    "popularity": 77,
+    "addedOn": "2026-03-03"
+  },
+  {
+    "id": "echeveria",
+    "slug": "echeveria",
+    "name": "Stone Rose",
+    "latin": "Echeveria elegans",
+    "category": "plants",
+    "tagline": "A flower that forgot to be a flower",
+    "description": "Powdery blue rosette in a white cup. Give it sun and very little else.",
+    "contains": [
+      "Echeveria",
+      "Ceramic cup"
+    ],
+    "care": "Bright, indirect light. Water when the top of the soil is dry to the touch, then let it drain fully.",
+    "colors": [
+      "green",
+      "purple"
+    ],
+    "occasions": [
+      "home",
+      "love"
+    ],
+    "image": "echeveria",
+    "variants": [
+      {
+        "id": "echeveria-one",
+        "label": "With cup",
+        "detail": "8 cm",
+        "priceCents": 2200
+      },
+      {
+        "id": "echeveria-three",
+        "label": "Three cups",
+        "detail": "8 cm each",
+        "priceCents": 6000
+      }
+    ],
+    "isNew": false,
+    "inStock": false,
+    "popularity": 66,
+    "addedOn": "2026-02-11"
+  },
+  {
+    "id": "birds-nest-fern",
+    "slug": "birds-nest-fern",
+    "name": "Bird's Nest Fern",
+    "latin": "Asplenium nidus",
+    "category": "plants",
+    "tagline": "Glossy, green and glad of a bathroom",
+    "description": "Wide rippled fronds that unroll from the centre. Likes steam, shade and being near the bath.",
+    "contains": [
+      "Bird's nest fern",
+      "White planter"
+    ],
+    "care": "Bright, indirect light. Water when the top of the soil is dry to the touch, then let it drain fully.",
+    "colors": [
+      "green"
+    ],
+    "occasions": [
+      "home"
+    ],
+    "image": "birds-nest-fern",
+    "variants": [
+      {
+        "id": "birds-nest-fern-medium",
+        "label": "Medium",
+        "detail": "35 cm",
+        "priceCents": 4800
+      },
+      {
+        "id": "birds-nest-fern-large",
+        "label": "Large",
+        "detail": "60 cm",
+        "priceCents": 8400
+      }
+    ],
+    "isNew": false,
+    "inStock": true,
+    "popularity": 71,
+    "addedOn": "2026-01-25"
+  },
+  {
+    "id": "desert-trio",
+    "slug": "desert-trio",
+    "name": "Desert Trio",
+    "latin": "Haworthia, Aloe, Gasteria",
+    "category": "plants",
+    "tagline": "Three terracotta pots, one long life",
+    "description": "Haworthia, aloe and gasteria, potted in old terracotta with white gravel. Water once a month and take the credit.",
+    "contains": [
+      "Haworthia",
+      "Aloe",
+      "Gasteria",
+      "Terracotta pots"
+    ],
+    "care": "Bright, indirect light. Water when the top of the soil is dry to the touch, then let it drain fully.",
+    "colors": [
+      "green",
+      "orange"
+    ],
+    "occasions": [
+      "home",
+      "birthday"
+    ],
+    "image": "desert-trio",
+    "variants": [
+      {
+        "id": "desert-trio-trio",
+        "label": "Set of three",
+        "detail": "10 cm each",
+        "priceCents": 5400
+      }
+    ],
+    "isNew": false,
+    "inStock": true,
+    "popularity": 64,
+    "addedOn": "2026-02-28"
+  }
+]
