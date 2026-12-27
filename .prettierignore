@@ -4,3 +4,6 @@ dist
 package-lock.json
 src/features/catalog/assets.generated.ts
 supabase/seed.sql
+dist-*
+test-results
+playwright-report
