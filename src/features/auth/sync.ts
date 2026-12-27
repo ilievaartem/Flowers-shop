@@ -106,5 +106,8 @@ export function startAccountSync(userId: string): () => void {
   return () => {
     stopped = true;
     unsubscribe.forEach((fn) => fn());
+    // The account keeps its own copy; leave nothing behind for the next person on this device.
+    useFavorites.getState().replace([]);
+    useSavedBouquets.getState().replace([]);
   };
 }

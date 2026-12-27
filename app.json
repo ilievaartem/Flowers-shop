@@ -1,32 +1,34 @@
 {
   "expo": {
-    "name": "Flowers-shop",
-    "slug": "Flowers-shop",
+    "name": "Anthology",
+    "slug": "flowers-shop",
+    "scheme": "anthology",
     "version": "1.0.0",
-    "orientation": "portrait",
+    "orientation": "default",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
+    "backgroundColor": "#F5F6F1",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "shop.anthology.flowers",
+      "infoPlist": { "ITSAppUsesNonExemptEncryption": false }
     },
     "android": {
+      "package": "shop.anthology.flowers",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#2C1C2B",
         "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
-      },
-      "predictiveBackGestureEnabled": false
+      }
     },
-    "web": {
-      "favicon": "./assets/favicon.png"
-    },
+    "web": { "bundler": "metro", "output": "static", "favicon": "./assets/favicon.png" },
     "plugins": [
       "expo-router",
-      "expo-image",
-      "expo-font",
-      "expo-splash-screen",
-      "expo-secure-store"
+      "expo-secure-store",
+      [
+        "expo-splash-screen",
+        { "image": "./assets/splash-icon.png", "imageWidth": 160, "backgroundColor": "#F5F6F1" }
+      ]
     ]
   }
 }

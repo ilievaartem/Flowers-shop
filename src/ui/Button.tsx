@@ -1,4 +1,4 @@
-import type { ReactNode, Ref } from 'react';
+import type { ComponentRef, ReactNode, Ref } from 'react';
 import {
   ActivityIndicator,
   Pressable,
@@ -23,7 +23,7 @@ type Props = Omit<PressableProps, 'children' | 'style'> & {
   /** Shown at the far end, usually a price. */
   trailing?: ReactNode;
   style?: StyleProp<ViewStyle>;
-  ref?: Ref<View>;
+  ref?: Ref<ComponentRef<typeof View>>;
 };
 
 const face: Record<Tone, { bg: string; hover: string; text: keyof typeof colors; border?: string }> = {

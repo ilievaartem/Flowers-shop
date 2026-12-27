@@ -3,7 +3,7 @@ import { MAX_NAME, MAX_NOTE, MAX_STEMS } from './design';
 
 /** Guards designs read back from device storage, the database, or the cart. */
 export const bouquetDesignSchema = z.object({
-  name: z.string().min(1).max(MAX_NAME),
+  name: z.string().max(MAX_NAME),
   items: z
     .array(
       z.object({

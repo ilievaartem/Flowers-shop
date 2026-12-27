@@ -1,4 +1,4 @@
-import { useId, useState, type Ref } from 'react';
+import { useId, useState, type ComponentRef, type Ref } from 'react';
 import { StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
 import { colors, fonts, radius, space } from '@/theme/tokens';
 import { Text } from './Text';
@@ -8,7 +8,7 @@ type Props = Omit<TextInputProps, 'style'> & {
   error?: string;
   hint?: string;
   optional?: boolean;
-  ref?: Ref<TextInput>;
+  ref?: Ref<ComponentRef<typeof TextInput>>;
 };
 
 export function Field({ label, error, hint, optional, multiline, onFocus, onBlur, ref, ...rest }: Props) {

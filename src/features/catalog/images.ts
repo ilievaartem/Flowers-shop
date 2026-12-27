@@ -1,12 +1,11 @@
 import type { ImageContentPosition } from 'expo-image';
-import type { ImageSourcePropType } from 'react-native';
 import { photos, stemImages, type BundledImage } from './assets.generated';
 
 const storageUrl = process.env.EXPO_PUBLIC_SUPABASE_URL;
 
 function fromStorage(path: string): BundledImage {
   const uri = `${storageUrl ?? ''}/storage/v1/object/public/product-images/${path}`;
-  return { source: { uri } as ImageSourcePropType, aspect: 1 };
+  return { source: { uri }, aspect: 1 };
 }
 
 /** Bundled photo when the key is known, otherwise an object in Supabase Storage. */

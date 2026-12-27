@@ -1,4 +1,4 @@
-import type { ReactNode, Ref } from 'react';
+import type { ComponentRef, ReactNode, Ref } from 'react';
 import {
   Pressable,
   StyleSheet,
@@ -17,7 +17,7 @@ type Props = Omit<PressableProps, 'children' | 'style'> & {
   size?: number;
   filled?: boolean;
   style?: StyleProp<ViewStyle>;
-  ref?: Ref<View>;
+  ref?: Ref<ComponentRef<typeof View>>;
 };
 
 export function IconButton({ label, icon, size = 44, filled, disabled, style, ref, ...rest }: Props) {

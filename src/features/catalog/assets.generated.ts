@@ -1,8 +1,6 @@
 /* Generated from assets/. Metro needs a literal require() for every file. */
 /* eslint-disable @typescript-eslint/no-require-imports */
-import type { ImageSourcePropType } from 'react-native';
-
-export type BundledImage = { source: ImageSourcePropType; aspect: number };
+export type BundledImage = { source: number | { uri: string }; aspect: number };
 
 export const stemImages: Readonly<Record<string, BundledImage>> = {
   'red-rose': { source: require('@assets/stems/red-rose.webp'), aspect: 1.0982 },
