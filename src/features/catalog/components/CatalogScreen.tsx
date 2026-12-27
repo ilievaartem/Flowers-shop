@@ -85,9 +85,9 @@ export function CatalogScreen() {
         </Text>
         {isCompact ? null : <View style={styles.search}>{search}</View>}
       </Container>
-      <Container style={isCompact ? undefined : styles.columns}>
+      <Container style={!isCompact && styles.columns}>
         {isCompact ? search : <View style={styles.side}>{filters}</View>}
-        <View style={styles.results}>
+        <View style={!isCompact && styles.results}>
           <View style={styles.bar}>
             <ScrollView
               horizontal
@@ -151,11 +151,7 @@ export function CatalogScreen() {
                   body="Try fewer filters, or put together exactly what you had in mind."
                 >
                   <Button label="Clear filters" onPress={() => change({ ...emptyQuery })} />
-                  <Button
-                    tone="secondary"
-                    label="Make a bouquet"
-                    onPress={() => router.push('/builder')}
-                  />
+                  <Button tone="secondary" label="Make a bouquet" href="/builder" />
                 </Message>
               ) : (
                 <ProductGrid

@@ -1,3 +1,4 @@
+import type { Href } from 'expo-router';
 import type { ComponentRef, ReactNode, Ref } from 'react';
 import {
   ActivityIndicator,
@@ -11,6 +12,7 @@ import {
 import { colors, radius, space } from '@/theme/tokens';
 import { Icon, type IconName } from './Icon';
 import type { Interaction } from './interaction';
+import { PressLink } from './PressLink';
 import { Text } from './Text';
 
 type Tone = 'primary' | 'secondary' | 'quiet' | 'light';
@@ -20,6 +22,8 @@ type Props = Omit<PressableProps, 'children' | 'style'> & {
   tone?: Tone;
   icon?: IconName;
   loading?: boolean;
+  /** Goes to another screen: rendered as a real link on the web. */
+  href?: Href;
   /** Shown at the far end, usually a price. */
   trailing?: ReactNode;
   style?: StyleProp<ViewStyle>;
@@ -43,33 +47,27 @@ export function Button({
   loading = false,
   trailing,
   disabled,
+  href,
   style,
   ref,
   ...rest
 }: Props) {
   const look = face[tone];
   const off = disabled || loading;
-  return (
-    <Pressable
-      ref={ref}
-      role="button"
-      {...rest}
-      disabled={off}
-      aria-disabled={off || undefined}
-      aria-busy={loading || undefined}
-      style={(state) => {
-        const { pressed, hovered } = state as Interaction;
-        return [
-          styles.base,
-          { backgroundColor: hovered && !off ? look.hover : look.bg },
-          look.border ? { borderWidth: 1, borderColor: look.border } : null,
-          pressed && styles.pressed,
-          off && !loading && styles.disabled,
-          trailing ? styles.spread : null,
-          style,
-        ];
-      }}
-    >
+  const base: PressableProps['style'] = (state) => {
+    const { pressed, hovered } = state as Interaction;
+    return [
+      styles.base,
+      { backgroundColor: hovered && !off ? look.hover : look.bg },
+      look.border ? { borderWidth: 1, borderColor: look.border } : null,
+      pressed && styles.pressed,
+      off && !loading && styles.disabled,
+      trailing ? styles.spread : null,
+      style,
+    ];
+  };
+  const content = (
+    <>
       <View style={styles.row}>
         {loading ? (
           <ActivityIndicator size="small" color={colors[look.text]} />
@@ -81,6 +79,26 @@ export function Button({
         </Text>
       </View>
       {trailing}
+    </>
+  );
+  if (href) {
+    return (
+      <PressLink href={href} {...rest} style={base}>
+        {content}
+      </PressLink>
+    );
+  }
+  return (
+    <Pressable
+      ref={ref}
+      role="button"
+      {...rest}
+      disabled={off}
+      aria-disabled={off || undefined}
+      aria-busy={loading || undefined}
+      style={base}
+    >
+      {content}
     </Pressable>
   );
 }

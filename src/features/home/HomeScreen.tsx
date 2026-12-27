@@ -1,4 +1,3 @@
-import { useRouter } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 import { ProductGrid } from '@/features/catalog/components/ProductGrid';
 import { emptyQuery, queryCatalog } from '@/features/catalog/filter';
@@ -18,7 +17,6 @@ import { Occasions } from './Occasions';
 
 export function HomeScreen() {
   const { isCompact } = useBreakpoint();
-  const router = useRouter();
   const products = useProducts();
   const loved = products.data
     ? queryCatalog(products.data, { ...emptyQuery, category: 'bouquets' }).slice(
@@ -37,17 +35,13 @@ export function HomeScreen() {
       >
         <View style={[styles.hero, isCompact && styles.stack]}>
           <Text variant="hero" level={1} style={styles.headline}>
-            Flowers, stem by stem
+            {isCompact ? 'Flowers,\nstem by stem' : 'Flowers, stem by stem'}
           </Text>
           <View style={[styles.aside, isCompact && styles.asideCompact]}>
             <Text variant={isCompact ? 'body' : 'lead'}>
               Pick one to start your own bouquet, or take one we have already tied.
             </Text>
-            <Button
-              label="Shop bouquets"
-              onPress={() => router.push('/shop')}
-              style={styles.start}
-            />
+            <Button label="Shop bouquets" href="/shop" style={styles.start} />
           </View>
         </View>
         <HeroStems />
@@ -82,7 +76,7 @@ export function HomeScreen() {
             aspect={isCompact ? 1.3 : 1.45}
           />
         </View>
-        <View style={styles.facts}>
+        <View style={[styles.facts, !isCompact && { flex: 1 }]}>
           <Text variant="heading" level={2}>
             From our bench by three, at the door tomorrow
           </Text>
@@ -120,5 +114,5 @@ const styles = StyleSheet.create({
     gap: space.md,
   },
   studio: { flexDirection: 'row', alignItems: 'center', gap: space.xxl, paddingBottom: space.xxl },
-  facts: { flex: 1, gap: space.md },
+  facts: { gap: space.md },
 });

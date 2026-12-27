@@ -1,5 +1,4 @@
 import { PressLink } from '@/ui/PressLink';
-import { useRouter } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 import { useSession } from '@/features/auth/store';
 import { LineImage } from '@/features/cart/components/LineImage';
@@ -20,7 +19,6 @@ import { useOrders } from '../queries';
 import { statusNames, type Order } from '../types';
 
 export function OrdersScreen() {
-  const router = useRouter();
   const signedIn = useSession((s) => s.user !== null);
   const { data, isError, error, refetch } = useOrders();
   return (
@@ -48,13 +46,9 @@ export function OrdersScreen() {
                 : 'Orders placed on this device show up here. Sign in to see the ones on your account.'
             }
           >
-            <Button label="Browse the shop" onPress={() => router.push('/shop')} />
+            <Button label="Browse the shop" href="/shop" />
             {signedIn ? null : (
-              <Button
-                tone="secondary"
-                label="Sign in"
-                onPress={() => router.push('/sign-in?next=/orders')}
-              />
+              <Button tone="secondary" label="Sign in" href="/sign-in?next=/orders" />
             )}
           </Message>
         ) : (

@@ -27,7 +27,7 @@ export function SignInScreen() {
   return (
     <Page title="Sign in">
       <Container style={[styles.row, isCompact && styles.stack]}>
-        <View style={styles.form}>
+        <View style={[styles.form, !isCompact && { flex: 1 }]}>
           <AuthForm />
         </View>
         {isCompact ? null : (
@@ -46,5 +46,5 @@ export function SignInScreen() {
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', gap: space.xxl, paddingTop: space.xl },
   stack: { flexDirection: 'column' },
-  form: { flex: 1, paddingTop: space.lg, alignItems: 'center' },
+  form: { paddingTop: space.lg, alignItems: 'center' },
 });

@@ -33,6 +33,7 @@ type BuilderState = Source & {
   history: History<BouquetDesign>;
   selectedId: string | null;
   select: (id: string | null) => void;
+  /** Opens a design as a fresh piece of work, with its own undo list. */
   load: (design: BouquetDesign, source?: Partial<Source>) => void;
   setSavedId: (id: string | null) => void;
   addStem: (stemId: string, stems: StemMap) => void;
@@ -51,6 +52,9 @@ type BuilderState = Source & {
   undo: () => void;
   redo: () => void;
 };
+
+/** Starting over must never overwrite the saved bouquet or bag line that was open before. */
+const detached: Source = { savedId: null, cartLineId: null };
 
 const keepSelected = (design: BouquetDesign, id: string | null) =>
   design.items.some((i) => i.id === id) ? id : null;
@@ -101,8 +105,14 @@ export const useBuilder = create<BuilderState>()(
         remove: (id, stems) => change((d) => removeItem(d, id, stems)),
         reorder: (id, dir) => change((d) => reorderItem(d, id, dir)),
         retie: (stems) => change((d) => retie(d, stems), null),
-        applyRecipe: (recipe, stems) => change((d) => fromRecipe(recipe, d, createId, stems), null),
-        clear: () => change((d) => (d.items.length ? { ...d, items: [] } : d), null),
+        applyRecipe: (recipe, stems) => {
+          change((d) => fromRecipe(recipe, d, createId, stems), null);
+          set(detached);
+        },
+        clear: () => {
+          change((d) => (d.items.length ? { ...d, items: [] } : d), null);
+          set(detached);
+        },
         setWrap: (wrap) => change((d) => (d.wrap === wrap ? d : { ...d, wrap })),
         setRibbon: (ribbon) => change((d) => (d.ribbon === ribbon ? d : { ...d, ribbon })),
         setName: (name) => write({ name: name.slice(0, MAX_NAME) }),

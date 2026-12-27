@@ -27,7 +27,7 @@ export function Occasions() {
           <Photo key={shown} {...pictures[shown]} aspect={0.92} />
         </View>
       )}
-      <View style={styles.list}>
+      <View style={[styles.list, !isCompact && { flex: 1 }]}>
         <Text variant="lead" level={2} color="inkSoft">
           Who are they for?
         </Text>
@@ -60,7 +60,7 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', gap: space.xxl, alignItems: 'center', paddingVertical: space.xxxl },
   stack: { flexDirection: 'column', alignItems: 'stretch', paddingVertical: space.xxl },
   picture: { flex: 0.8 },
-  list: { flex: 1, gap: space.md },
+  list: { gap: space.md },
   item: {
     flexDirection: 'row',
     justifyContent: 'space-between',

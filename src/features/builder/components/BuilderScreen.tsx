@@ -105,6 +105,9 @@ function Workbench({ stems }: { stems: StemMap }) {
   );
   return (
     <View style={[styles.bench, isCompact && styles.stack]}>
+      <Text level={1} style={styles.spokenOnly}>
+        Make a bouquet
+      </Text>
       <View style={isCompact ? styles.stageCompact : styles.fill}>
         <Stage stems={stems} />
       </View>
@@ -227,6 +230,7 @@ const styles = StyleSheet.create({
     borderLeftColor: colors.line,
     backgroundColor: colors.paper,
   },
+  spokenOnly: { position: 'absolute', width: 1, height: 1, overflow: 'hidden', opacity: 0 },
   title: { paddingHorizontal: 16, paddingTop: 20 },
   panel: { padding: 20, gap: 28 },
   stage: { flex: 1, minWidth: 0, minHeight: 0, backgroundColor: colors.surface },

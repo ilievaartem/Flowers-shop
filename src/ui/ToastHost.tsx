@@ -1,3 +1,4 @@
+import { usePathname } from 'expo-router';
 import { useEffect } from 'react';
 import { Pressable, StyleSheet } from 'react-native';
 import Animated, { FadeInDown, FadeOutDown } from 'react-native-reanimated';
@@ -11,6 +12,9 @@ export function ToastHost() {
   const { toast, dismiss } = useToast();
   const insets = useSafeAreaInsets();
   const { isCompact } = useBreakpoint();
+  // Clear of the tab bar on phones, and of the flower tools at the foot of the bouquet builder.
+  const overBuilder = usePathname() === '/builder';
+  const lift = isCompact ? layout.tabBarHeight + 24 : overBuilder ? 80 : 32;
 
   useEffect(() => {
     if (!toast) return;
@@ -28,7 +32,7 @@ export function ToastHost() {
       aria-live="polite"
       style={[
         styles.toast,
-        { bottom: insets.bottom + (isCompact ? layout.tabBarHeight + 24 : 32) },
+        { bottom: insets.bottom + lift },
         toast.tone === 'error' && styles.error,
       ]}
     >

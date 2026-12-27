@@ -33,7 +33,6 @@ function removeWithUndo(line: CartLine, title: string) {
 }
 
 export function BagScreen() {
-  const router = useRouter();
   const { cart, error, refetch } = usePricedCart();
   const empty = cart !== null && cart.lines.length === 0 && cart.unavailable.length === 0;
 
@@ -55,12 +54,8 @@ export function BagScreen() {
             title="Nothing in it yet"
             body="Pick something from the shop, or build a bouquet stem by stem."
           >
-            <Button label="Browse the shop" onPress={() => router.push('/shop')} />
-            <Button
-              tone="secondary"
-              label="Make a bouquet"
-              onPress={() => router.push('/builder')}
-            />
+            <Button label="Browse the shop" href="/shop" />
+            <Button tone="secondary" label="Make a bouquet" href="/builder" />
           </Message>
         ) : (
           <Filled cart={cart} />
@@ -72,11 +67,10 @@ export function BagScreen() {
 
 function Filled({ cart }: { cart: PricedCart }) {
   const { isCompact } = useBreakpoint();
-  const router = useRouter();
   const away = FREE_DELIVERY_FROM_CENTS - cart.subtotalCents;
   return (
     <View style={isCompact ? styles.stack : styles.columns}>
-      <View style={styles.lines} role="list">
+      <View style={!isCompact && styles.lines} role="list">
         {cart.unavailable.map((line) => (
           <View key={line.id} role="listitem" style={styles.gone}>
             <Text style={{ flex: 1 }}>
@@ -108,7 +102,7 @@ function Filled({ cart }: { cart: PricedCart }) {
           <Button
             label="Check out"
             disabled={cart.unavailable.length > 0 || cart.lines.length === 0}
-            onPress={() => router.push('/checkout')}
+            href="/checkout"
             style={{ marginTop: space.sm }}
           />
         </Summary>
@@ -138,7 +132,10 @@ function Line({ priced }: { priced: PricedLine }) {
         <View style={styles.lineTop}>
           <View style={styles.lineText}>
             {slug ? (
-              <TextLink href={{ pathname: '/shop/[slug]', params: { slug } }} style={styles.noLine}>
+              <TextLink
+                href={{ pathname: '/flowers/[slug]', params: { slug } }}
+                style={styles.noLine}
+              >
                 <Text variant="subheading">{title}</Text>
               </TextLink>
             ) : (

@@ -63,7 +63,6 @@ function initialForm(user: User | null): CheckoutForm {
 }
 
 export function CheckoutScreen() {
-  const router = useRouter();
   const user = useSession((s) => s.user);
   const { cart, error, refetch } = usePricedCart();
   return (
@@ -77,6 +76,7 @@ export function CheckoutScreen() {
         </Container>
       ) : cart.lines.length === 0 || cart.unavailable.length > 0 ? (
         <Message
+          level={1}
           title={cart.lines.length === 0 ? 'Your bag is empty' : 'Something in your bag sold out'}
           body={
             cart.lines.length === 0
@@ -86,7 +86,7 @@ export function CheckoutScreen() {
         >
           <Button
             label={cart.lines.length === 0 ? 'Browse the shop' : 'Review your bag'}
-            onPress={() => router.replace(cart.lines.length === 0 ? '/shop' : '/bag')}
+            href={cart.lines.length === 0 ? '/shop' : '/bag'}
           />
         </Message>
       ) : (
@@ -188,7 +188,7 @@ function Form({ cart, user }: { cart: PricedCart; user: User | null }) {
         )}
       </View>
       <View style={isCompact ? styles.stack : styles.columns}>
-        <View style={styles.form}>
+        <View style={[styles.form, !isCompact && styles.formWide]}>
           <Section title="How should they arrive?">
             <View role="radiogroup" aria-label="Delivery method" style={{ gap: 10 }}>
               {DELIVERY_OPTIONS.map((o) => {
@@ -213,7 +213,7 @@ function Form({ cart, user }: { cart: PricedCart; user: User | null }) {
               showsHorizontalScrollIndicator={false}
               role="radiogroup"
               aria-label="Day"
-              contentContainerStyle={{ gap: 8 }}
+              contentContainerStyle={isCompact ? { gap: 8 } : styles.wrapDays}
             >
               {dates.map((d) => {
                 const key = toDateKey(d);
@@ -367,9 +367,11 @@ const styles = StyleSheet.create({
   page: { paddingTop: space.xl, gap: space.xl },
   columns: { flexDirection: 'row', gap: space.xxl, alignItems: 'flex-start' },
   stack: { gap: space.xl },
-  form: { flex: 1, minWidth: 0, gap: space.xl },
+  form: { gap: space.xl },
+  formWide: { flex: 1, minWidth: 0 },
   section: { gap: space.md },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  wrapDays: { flex: 1, flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   pair: { flexDirection: 'row', flexWrap: 'wrap', gap: space.md },
   summary: {
     gap: space.md,

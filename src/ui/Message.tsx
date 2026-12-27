@@ -9,14 +9,16 @@ type Props = {
   children?: ReactNode;
   art?: ReactNode;
   role?: 'alert' | 'status';
+  /** Use 1 when the message is the whole page. */
+  level?: 1 | 2;
 };
 
 /** Shared layout for empty, error and success states. */
-export function Message({ title, body, children, art, role }: Props) {
+export function Message({ title, body, children, art, role, level = 2 }: Props) {
   return (
     <View style={styles.wrap} role={role}>
       {art}
-      <Text variant="heading" align="center" level={2}>
+      <Text variant="heading" align="center" level={level}>
         {title}
       </Text>
       {body ? (

@@ -33,10 +33,10 @@ export function AccountScreen() {
           <Skeleton height={300} />
         ) : (
           <View style={isCompact ? { gap: space.xl } : styles.columns}>
-            <View style={{ flex: 1.5 }}>
+            <View style={!isCompact && { flex: 1.5 }}>
               {user ? <Profile key={user.id} user={user} /> : <AuthForm />}
             </View>
-            <View style={{ flex: 1 }} role="navigation" aria-label="Account">
+            <View style={!isCompact && { flex: 1 }} role="navigation" aria-label="Account">
               {LINKS.map((l) => (
                 <PressLink key={l.label} href={l.href}>
                   <View style={styles.link}>

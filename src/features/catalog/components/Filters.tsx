@@ -22,6 +22,17 @@ type Props = { query: CatalogQuery; onChange: (patch: Partial<CatalogQuery>) => 
 export function Filters({ query, onChange }: Props) {
   return (
     <View style={styles.stack}>
+      <Group title="Sort by" radio>
+        {SORTS.map((s) => (
+          <Chip
+            key={s}
+            kind="radio"
+            label={sortNames[s]}
+            selected={query.sort === s}
+            onPress={() => onChange({ sort: s })}
+          />
+        ))}
+      </Group>
       <Group title="Color">
         {COLOR_FAMILIES.map((c) => {
           const on = query.colors.includes(c);
@@ -57,17 +68,6 @@ export function Filters({ query, onChange }: Props) {
             label={priceBandNames[b]}
             selected={query.price === b}
             onPress={() => onChange({ price: query.price === b ? null : b })}
-          />
-        ))}
-      </Group>
-      <Group title="Sort by" radio>
-        {SORTS.map((s) => (
-          <Chip
-            key={s}
-            kind="radio"
-            label={sortNames[s]}
-            selected={query.sort === s}
-            onPress={() => onChange({ sort: s })}
           />
         ))}
       </Group>

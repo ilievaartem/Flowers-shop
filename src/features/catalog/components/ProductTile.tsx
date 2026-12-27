@@ -19,7 +19,7 @@ export function ProductTile({ product, aspect = 0.8, priority }: Props) {
   return (
     <View>
       <PressLink
-        href={{ pathname: '/shop/[slug]', params: { slug } }}
+        href={{ pathname: '/flowers/[slug]', params: { slug } }}
 
         aria-label={`${name}. ${tagline}. ${product.variants.length > 1 ? 'From ' : ''}${price}${inStock ? '' : '. Sold out'}`}
         onHoverIn={() => setHovered(true)}

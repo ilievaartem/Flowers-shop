@@ -43,7 +43,7 @@ export function BuilderPitch() {
   return (
     <View style={styles.band}>
       <Container style={[styles.row, isCompact && styles.stack]}>
-        <View style={styles.text}>
+        <View style={[styles.text, !isCompact && { flex: 1 }]}>
           <Text variant="title" level={2}>
             Make one nobody else has
           </Text>
@@ -79,7 +79,7 @@ export function BuilderPitch() {
             }
           />
         </View>
-        <View style={styles.canvas}>
+        <View style={[styles.canvas, !isCompact && { flex: 1 }]}>
           {isCompact || !hydrated ? (
             <BouquetPreview
               design={design}
@@ -107,8 +107,8 @@ const styles = StyleSheet.create({
   band: { backgroundColor: colors.lilac, paddingVertical: space.xxl },
   row: { flexDirection: 'row', alignItems: 'center', gap: space.xxl },
   stack: { flexDirection: 'column', gap: space.xl },
-  text: { flex: 1, gap: space.lg, width: '100%' },
+  text: { gap: space.lg, width: '100%' },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   cta: { alignSelf: 'flex-start', minWidth: 300 },
-  canvas: { flex: 1, alignItems: 'center' },
+  canvas: { alignItems: 'center' },
 });

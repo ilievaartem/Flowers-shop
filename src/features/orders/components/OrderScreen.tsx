@@ -23,7 +23,6 @@ import { useOrder } from '../queries';
 import { statusNames, type Order, type OrderStatus } from '../types';
 
 export function OrderScreen() {
-  const router = useRouter();
   const params = useUrlParams();
   const { order, data, isError, error, refetch } = useOrder(firstParam(params.id) ?? '');
   return (
@@ -38,10 +37,11 @@ export function OrderScreen() {
           </View>
         ) : !order ? (
           <Message
+            level={1}
             title="We cannot find that order"
             body="It may belong to another account or have been placed on another device."
           >
-            <Button label="See your orders" onPress={() => router.replace('/orders')} />
+            <Button label="See your orders" href="/orders" />
           </Message>
         ) : (
           <Loaded order={order} justPlaced={firstParam(params.placed) === '1'} />
@@ -100,7 +100,7 @@ function Loaded({ order, justPlaced }: { order: Order; justPlaced: boolean }) {
       )}
 
       <View style={isCompact ? { gap: space.xl } : styles.columns}>
-        <View style={{ flex: 1.4 }}>
+        <View style={!isCompact && { flex: 1.4 }}>
           {order.lines.map((l, i) => (
             <View key={i} style={styles.line}>
               <LineImage image={l.image} design={l.design} width={84} />
@@ -134,7 +134,7 @@ function Loaded({ order, justPlaced }: { order: Order; justPlaced: boolean }) {
             <Summary subtotalCents={order.subtotalCents} deliveryCents={order.deliveryCents} />
           </View>
         </View>
-        <View style={{ flex: 1, gap: space.lg }}>
+        <View style={[{ gap: space.lg }, !isCompact && { flex: 1 }]}>
           <Detail title={pickup ? 'Collect from' : 'Delivering to'}>
             {pickup
               ? ['The studio', '14 Orchard Row']
@@ -151,7 +151,7 @@ function Loaded({ order, justPlaced }: { order: Order; justPlaced: boolean }) {
           {delivery.cardMessage ? (
             <Detail title="On the card">{delivery.cardMessage}</Detail>
           ) : null}
-          <Button tone="secondary" label="See all orders" onPress={() => router.push('/orders')} />
+          <Button tone="secondary" label="See all orders" href="/orders" />
         </View>
       </View>
     </>

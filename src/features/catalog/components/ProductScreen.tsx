@@ -22,23 +22,11 @@ import { Skeleton } from '@/ui/Skeleton';
 import { Stepper } from '@/ui/Stepper';
 import { Text } from '@/ui/Text';
 import { useProducts } from '../queries';
+import { relatedTo } from '../related';
 import { categoryNames, type Product } from '../types';
 import { ProductGrid } from './ProductGrid';
 
-/** Same kind first, then shared occasions, never something sold out. */
-export function relatedTo(product: Product, all: readonly Product[], limit = 4): Product[] {
-  const score = (p: Product) =>
-    (p.category === product.category ? 3 : 0) +
-    p.occasions.filter((o) => product.occasions.includes(o)).length +
-    p.colors.filter((c) => product.colors.includes(c)).length;
-  return all
-    .filter((p) => p.id !== product.id && p.inStock)
-    .sort((a, b) => score(b) - score(a) || b.popularity - a.popularity)
-    .slice(0, limit);
-}
-
 export function ProductScreen({ slug }: { slug: string }) {
-  const router = useRouter();
   const { data, isError, error, refetch } = useProducts();
   const product = data?.find((p) => p.slug === slug);
 
@@ -67,10 +55,11 @@ export function ProductScreen({ slug }: { slug: string }) {
     return (
       <Page title="Not found">
         <Message
+          level={1}
           title="We do not sell this one any more"
           body="Its season may have passed. There is plenty else in the shop."
         >
-          <Button label="See all flowers" onPress={() => router.replace('/shop')} />
+          <Button label="See all flowers" href="/shop" />
         </Message>
       </Page>
     );
@@ -104,7 +93,7 @@ function Loaded({ product, all }: { product: Product; all: readonly Product[] })
             priority="high"
           />
         </View>
-        <View style={[styles.info, isWide && styles.infoWide]}>
+        <View style={[styles.info, !isCompact && styles.infoColumn, isWide && styles.infoWide]}>
           <View style={styles.head}>
             <TextLink
               href={{ pathname: '/shop', params: { category: product.category } }}
@@ -195,7 +184,8 @@ const styles = StyleSheet.create({
   columns: { flexDirection: 'row', gap: space.xxl, paddingTop: space.xl },
   stack: { flexDirection: 'column', gap: space.lg, paddingTop: space.md },
   media: { flex: 1.15 },
-  info: { flex: 1, gap: space.lg },
+  info: { gap: space.lg },
+  infoColumn: { flex: 1 },
   infoWide: { paddingTop: space.lg, paddingRight: space.xl },
   head: { gap: 6 },
   crumb: { color: colors.inkSoft, alignSelf: 'flex-start' },

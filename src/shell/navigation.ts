@@ -9,6 +9,8 @@ export const tabs = [
 ] as const satisfies readonly { href: string; label: string; icon: IconName }[];
 
 export function isActive(pathname: string, href: string): boolean {
+  // Product pages live outside /shop so that static hosts never confuse /shop with a folder.
+  if (href === '/shop' && pathname.startsWith('/flowers/')) return true;
   const path = href.split('?')[0]!;
   return path === '/' ? pathname === '/' : pathname === path || pathname.startsWith(`${path}/`);
 }

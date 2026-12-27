@@ -101,7 +101,7 @@ export function SelectionBar({ stems }: { stems: StemMap }) {
       />
       <IconButton
         size={40}
-        icon="trash"
+        icon="trash-2"
         label={`Remove this ${name}`}
         onPress={() => remove(item.id, stems)}
       />

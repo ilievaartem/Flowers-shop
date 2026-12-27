@@ -1,15 +1,25 @@
-import Feather from '@expo/vector-icons/Feather';
-import type { ComponentProps } from 'react';
 import Svg, { Path } from 'react-native-svg';
 import { colors } from '@/theme/tokens';
+import { iconPaths } from './iconPaths';
 
-export type IconName = ComponentProps<typeof Feather>['name'];
+export type IconName = keyof typeof iconPaths;
 type Props = { name: IconName; size?: number; color?: string };
 
-/** Always decorative: the control around it carries the accessible name. */
+/**
+ * Always decorative: the control around it carries the accessible name.
+ * Drawn as SVG rather than an icon font so static pages show it before any script runs.
+ */
 export function Icon({ name, size = 20, color = colors.ink }: Props) {
   return (
-    <Feather name={name} size={size} color={color} aria-hidden importantForAccessibility="no" />
+    <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden>
+      <Path
+        d={iconPaths[name]}
+        stroke={color}
+        strokeWidth={1.8}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </Svg>
   );
 }
 

@@ -1,4 +1,3 @@
-import { useRouter } from 'expo-router';
 import { useSession } from '@/features/auth/store';
 import { ProductGrid } from '@/features/catalog/components/ProductGrid';
 import { useProducts } from '@/features/catalog/queries';
@@ -12,7 +11,6 @@ import { Text } from '@/ui/Text';
 import { useFavorites } from './store';
 
 export function FavoritesScreen() {
-  const router = useRouter();
   const ids = useFavorites((s) => s.ids);
   const ready = useSession((s) => s.ready);
   const { data, isError, error, refetch } = useProducts();
@@ -34,7 +32,7 @@ export function FavoritesScreen() {
             title="Keep the ones you love here"
             body="Press the heart on any flowers and they will wait for you."
           >
-            <Button label="Browse the shop" onPress={() => router.push('/shop')} />
+            <Button label="Browse the shop" href="/shop" />
           </Message>
         ) : (
           <ProductGrid products={saved} placeholders={4} />
