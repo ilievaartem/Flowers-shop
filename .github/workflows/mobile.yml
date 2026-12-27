@@ -1,0 +1,126 @@
+name: Mobile
+
+# Builds the real Android and iOS apps in demo mode and runs the Maestro flows on both.
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mobile-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  MAESTRO_VERSION: 2.11.0
+  MAESTRO_CLI_NO_ANALYTICS: '1'
+  MAESTRO_DRIVER_STARTUP_TIMEOUT: '180000'
+
+jobs:
+  ios:
+    runs-on: macos-26
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci
+      - name: Generate the Xcode project
+        run: npx expo prebuild --platform ios
+      - name: Build for the simulator
+        run: |
+          set -o pipefail
+          xcodebuild -workspace ios/Anthology.xcworkspace -scheme Anthology \
+            -configuration Release -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' ARCHS=arm64 \
+            -derivedDataPath build/ios > ios-build.log 2>&1 || {
+              grep -E "error:|\*\* BUILD FAILED" ios-build.log | sort -u | head -20 |
+                while read -r line; do echo "::error::$line"; done
+              exit 1
+            }
+      - name: Start the simulator
+        run: |
+          udid=$(xcrun simctl list devices available | grep -m1 'iPhone 17 (' | grep -oE '[0-9A-F-]{36}')
+          xcrun simctl bootstatus "$udid" -b
+          xcrun simctl install "$udid" build/ios/Build/Products/Release-iphonesimulator/Anthology.app
+      - name: Install Maestro
+        run: |
+          curl -fsSL https://get.maestro.mobile.dev | bash
+          echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
+      - name: Run the flows
+        run: bash scripts/maestro-ci.sh
+      - name: Pack the app
+        if: always()
+        run: |
+          mkdir -p maestro-results
+          app=build/ios/Build/Products/Release-iphonesimulator
+          if [ -d "$app/Anthology.app" ]; then (cd "$app" && zip -qr "$GITHUB_WORKSPACE/maestro-results/anthology-ios-simulator.zip" Anthology.app); fi
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ios
+          path: |
+            maestro-results
+            ios-build.log
+
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci
+      - name: Generate the Gradle project
+        run: npx expo prebuild --platform android
+      - name: Build the APK
+        run: |
+          (cd android && ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=x86_64,arm64-v8a) > android-build.log 2>&1 || {
+            grep -E "^e: |error:|FAILURE|What went wrong" -A3 android-build.log | head -30 |
+              while read -r line; do echo "::error::$line"; done
+            exit 1
+          }
+          mkdir -p maestro-results
+          cp android/app/build/outputs/apk/release/app-release.apk maestro-results/anthology.apk
+      - name: Install Maestro
+        run: |
+          curl -fsSL https://get.maestro.mobile.dev | bash
+          echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
+      - name: Allow hardware acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Run the flows
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7
+          ram-size: 4096M
+          disable-animations: false
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: adb install -r maestro-results/anthology.apk && bash scripts/maestro-ci.sh
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: android
+          path: |
+            maestro-results
+            android-build.log

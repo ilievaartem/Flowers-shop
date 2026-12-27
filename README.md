@@ -68,13 +68,25 @@ The seed lives in `src/features/catalog/seed/*.json`. After changing it, run `np
 
 ## Tests
 
-| Command            | What it runs                                                                                           |
-| ------------------ | ------------------------------------------------------------------------------------------------------ |
-| `npm run check`    | Types, lint, unit and component tests                                                                  |
-| `npm run test:db`  | Real repositories against local Supabase: prices, row level security, sync. Needs `npx supabase start` |
-| `npm run test:e2e` | Playwright on the production web build, desktop and phone sizes                                        |
+| Command               | What it runs                                                                                           |
+| --------------------- | ------------------------------------------------------------------------------------------------------ |
+| `npm run check`       | Types, lint, unit and component tests                                                                  |
+| `npm run test:db`     | Real repositories against local Supabase: prices, row level security, sync. Needs `npx supabase start` |
+| `npm run test:e2e`    | Playwright on the production web build, desktop and phone sizes                                        |
+| `npm run test:mobile` | [Maestro](https://maestro.dev) flows on a running emulator or simulator with the app installed         |
 
 Before the first browser run: `npx playwright install chromium`, and `npm run build:web` in demo mode (no `.env`).
+
+### Phones
+
+The `Mobile` workflow in GitHub Actions builds the real Android and iOS apps in demo mode and runs the Maestro flows on an Android emulator and an iPhone simulator. It runs on every push to `master` and on pull requests. Each run keeps the APK, the simulator app, screenshots and logs as downloads.
+
+To run the flows on your own machine, start an emulator, then:
+
+```bash
+npx expo run:android --variant release     # on a Mac: npx expo run:ios --configuration Release
+npm run test:mobile
+```
 
 ## Deployment
 

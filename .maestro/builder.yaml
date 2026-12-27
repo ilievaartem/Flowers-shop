@@ -1,0 +1,105 @@
+appId: shop.anthology.flowers
+name: builder
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: 'Shop bouquets'
+    timeout: 60000
+- takeScreenshot: 01-home
+- tapOn: 'Create'
+- extendedWaitUntil:
+    visible: 'Add your first stem'
+    timeout: 20000
+
+# Add a rose, then drag it with a finger.
+- tapOn:
+    id: 'add-red-rose'
+- assertVisible:
+    id: 'bouquet-canvas'
+- waitForAnimationToEnd
+- swipe:
+    from:
+      id: 'flower-red-rose'
+    direction: UP
+    duration: 900
+- assertVisible:
+    id: 'selection-bar'
+- assertVisible:
+    text: 'Tie it again'
+    enabled: true
+- takeScreenshot: 02-dragged
+
+# The buttons do the same job as the handles.
+- tapOn: 'Turn right'
+- tapOn: 'Larger'
+- tapOn: 'Duplicate Red rose'
+- assertVisible: 'Add Red rose.*2 in bouquet'
+- tapOn: 'Undo'
+- assertVisible: 'Add Red rose.*1 in bouquet'
+
+# Too few flowers cannot be bought.
+- tapOn: 'Add to bag.*'
+- assertVisible: 'A bouquet needs at least 3 flowers.*'
+
+# Start from an idea, change the paper, save, buy.
+- swipe:
+    from:
+      text: 'Greenery'
+    direction: LEFT
+- tapOn: 'Ideas'
+- tapOn: 'Start from After dark.*'
+- assertVisible: '.*\$80\.20.*'
+- waitForAnimationToEnd
+- takeScreenshot: 03-after-dark
+- tapOn: 'Wrapping'
+- tapOn: 'Kraft, \$4\.00'
+- assertVisible: '.*\$77\.20.*'
+- tapOn: 'Bouquet'
+- repeat:
+    while:
+      notVisible:
+        id: 'field-Name'
+    times: 6
+    commands:
+      - swipe:
+          start: 50%, 80%
+          end: 50%, 64%
+          duration: 500
+- swipe:
+    start: 50%, 80%
+    end: 50%, 68%
+    duration: 500
+# On iPhone the panel is shorter, and the field would still be behind the bottom bar.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - swipe:
+          start: 50%, 82%
+          end: 50%, 66%
+          duration: 500
+- tapOn:
+    id: 'field-Name'
+    retryTapIfNoChange: false
+- eraseText: 20
+- inputText: 'For Ada'
+- takeScreenshot: 04-keyboard
+- tapOn: 'Wrapping'
+- tapOn: 'Save bouquet'
+- tapOn: 'Add to bag.*'
+- tapOn: 'View bag'
+- assertVisible: 'For Ada'
+- takeScreenshot: 05-bag
+
+# The work is still there after the app is closed.
+- stopApp
+- launchApp:
+    clearState: false
+- extendedWaitUntil:
+    visible: 'Shop bouquets'
+    timeout: 60000
+- tapOn: 'Create'
+- assertVisible: '.*\$77\.20.*'
+- tapOn: 'Back'
+- assertVisible: 'Shop bouquets'

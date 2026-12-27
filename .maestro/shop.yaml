@@ -1,0 +1,71 @@
+appId: shop.anthology.flowers
+name: shop
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: 'Shop bouquets'
+    timeout: 60000
+- tapOn: 'Shop bouquets'
+- assertVisible: '24 results'
+- tapOn:
+    id: 'search'
+- inputText: 'ember'
+- assertVisible: '1 result'
+- takeScreenshot: 06-search
+- pressKey: Enter
+- tapOn:
+    text: 'Ember.*'
+    below:
+      text: '1 result'
+- scrollUntilVisible:
+    element: 'Generous.*'
+    centerElement: true
+- tapOn: 'Generous.*'
+- scrollUntilVisible:
+    element: 'Add to bag.*'
+    centerElement: true
+- takeScreenshot: 07-product
+- tapOn: 'Add to bag.*'
+- tapOn: 'View bag'
+- assertVisible: 'Ember'
+- scrollUntilVisible:
+    element: 'Check out'
+    centerElement: true
+- tapOn: 'Check out'
+- assertVisible: 'How should they arrive\?'
+- takeScreenshot: 08-checkout
+
+# Fill the form with the keyboard open and its next key, as a customer would.
+- scrollUntilVisible:
+    element:
+      id: 'field-Recipient'
+    centerElement: true
+- tapOn:
+    id: 'field-Recipient'
+- inputText: 'Ada Moss'
+- pressKey: Enter
+- inputText: '5 Elm Street'
+- takeScreenshot: 09-typing
+- pressKey: Enter
+- inputText: 'Portland'
+- pressKey: Enter
+- inputText: '97201'
+- pressKey: Enter
+- inputText: 'Blue door'
+- pressKey: Enter
+- inputText: 'Sam Reed'
+- pressKey: Enter
+- inputText: 'sam@example.com'
+- takeScreenshot: 09-typing-email
+- pressKey: Enter
+- inputText: '5551234567'
+- scrollUntilVisible:
+    element: 'Place order'
+    centerElement: true
+    timeout: 60000
+- tapOn: 'Place order'
+- extendedWaitUntil:
+    visible: 'Thank you. We have your order.'
+    timeout: 15000
+- takeScreenshot: 10-order
