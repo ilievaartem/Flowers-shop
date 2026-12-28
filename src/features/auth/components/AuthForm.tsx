@@ -17,6 +17,8 @@ type Values = { name: string; email: string; password: string };
 export function AuthForm({ onDone }: { onDone?: () => void }) {
   const [creating, setCreating] = useState(false);
   const [values, setValues] = useState<Values>({ name: '', email: '', password: '' });
+  // The go key can arrive before the last letters are rendered, so submit reads them from here.
+  const typed = useRef(values);
   const [errors, setErrors] = useState<FieldErrors<Values>>({});
   const [failure, setFailure] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -25,21 +27,22 @@ export function AuthForm({ onDone }: { onDone?: () => void }) {
   const password = useRef<ComponentRef<typeof TextInput>>(null);
   const { signIn, signUp } = useSession();
 
-  const set = (key: keyof Values) => (value: string) => {
-    setValues((v) => ({ ...v, [key]: value }));
+  const set = (key: keyof Values, value: string) => {
+    typed.current = { ...typed.current, [key]: value };
+    setValues(typed.current);
     setErrors((e) => ({ ...e, [key]: undefined }));
     setFailure(null);
   };
 
   const submit = async () => {
-    const parsed = (creating ? signUpSchema : credentialsSchema).safeParse(values);
+    const parsed = (creating ? signUpSchema : credentialsSchema).safeParse(typed.current);
     if (!parsed.success) return setErrors(fieldErrors<Values>(parsed.error as never));
     setBusy(true);
     setFailure(null);
     try {
       const { email: address, password: secret } = parsed.data;
       if (creating) {
-        const needsConfirmation = await signUp(values.name.trim(), address, secret);
+        const needsConfirmation = await signUp(typed.current.name.trim(), address, secret);
         if (needsConfirmation) return setConfirm(true);
       } else {
         await signIn(address, secret);
@@ -87,7 +90,7 @@ export function AuthForm({ onDone }: { onDone?: () => void }) {
           label="Name"
           autoComplete="name"
           value={values.name}
-          onChangeText={set('name')}
+          onChangeText={(text) => set('name', text)}
           error={errors.name}
           returnKeyType="next"
           onSubmitEditing={() => email.current?.focus()}
@@ -100,7 +103,7 @@ export function AuthForm({ onDone }: { onDone?: () => void }) {
         autoComplete="email"
         autoCapitalize="none"
         value={values.email}
-        onChangeText={set('email')}
+        onChangeText={(text) => set('email', text)}
         error={errors.email}
         returnKeyType="next"
         onSubmitEditing={() => password.current?.focus()}
@@ -111,7 +114,7 @@ export function AuthForm({ onDone }: { onDone?: () => void }) {
         secureTextEntry
         autoComplete={creating ? 'new-password' : 'current-password'}
         value={values.password}
-        onChangeText={set('password')}
+        onChangeText={(text) => set('password', text)}
         error={errors.password}
         hint={creating ? 'At least 8 characters' : undefined}
         returnKeyType="go"

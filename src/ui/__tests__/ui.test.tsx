@@ -1,5 +1,6 @@
-import { fireEvent, render, screen, userEvent } from '@testing-library/react-native';
+import { act, fireEvent, render, screen, userEvent } from '@testing-library/react-native';
 import { AuthForm } from '@/features/auth/components/AuthForm';
+import { useSession } from '@/features/auth/store';
 import { Contents } from '@/features/builder/components/Contents';
 import { Finish } from '@/features/builder/components/Finish';
 import { toStemMap } from '@/features/builder/catalog';
@@ -27,6 +28,21 @@ describe('AuthForm', () => {
     await user.press(screen.getByRole('button', { name: 'Sign in' }));
     expect(await screen.findByText('Enter an email like name@example.com')).toBeTruthy();
     expect(screen.getByText('Use at least 8 characters')).toBeTruthy();
+  });
+
+  it('sends what was typed when the go key comes before the next render', async () => {
+    const signIn = jest.fn().mockResolvedValue(undefined);
+    const original = useSession.getState().signIn;
+    useSession.setState({ signIn });
+    await render(<AuthForm />);
+    await fireEvent.changeText(screen.getByLabelText('Email'), 'ada@example.com');
+    const { onChangeText, onSubmitEditing } = screen.getByLabelText('Password').props;
+    await act(async () => {
+      onChangeText('sweet-peas');
+      onSubmitEditing();
+    });
+    useSession.setState({ signIn: original });
+    expect(signIn).toHaveBeenCalledWith('ada@example.com', 'sweet-peas');
   });
 });
 
