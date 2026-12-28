@@ -79,7 +79,7 @@ Before the first browser run: `npx playwright install chromium`, and `npm run bu
 
 ### Phones
 
-The `Mobile` workflow in GitHub Actions builds the real Android and iOS apps in demo mode and runs the Maestro flows on an Android emulator and an iPhone simulator. It runs on every push to `master` and on pull requests. Each run keeps the APK, the simulator app, screenshots and logs as downloads.
+The `Web` workflow in GitHub Actions checks the shared code, builds the site and runs the Playwright tests. The `Mobile` workflow builds the real Android and iOS apps in demo mode and runs the Maestro flows on an Android emulator and an iPhone simulator. It runs on every push to `master` and on pull requests. Each run keeps the APK, the simulator app, screenshots and logs as downloads.
 
 To run the flows on your own machine, start an emulator, then:
 
