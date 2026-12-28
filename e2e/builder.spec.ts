@@ -6,20 +6,19 @@ const box = async (page: Page, id: string) => {
   if (!b) throw new Error(`${id} is not on screen`);
   return { ...b, cx: b.x + b.width / 2, cy: b.y + b.height / 2 };
 };
-/** Wait until the flower has finished gliding into place. */
+/** Wait until the flower has finished gliding: three readings in a row, apart in time, that agree. */
 const settled = async (page: Page, id: string) => {
-  await page.waitForTimeout(120); // let the spring begin
   let last = await box(page, id);
+  let agreed = 0;
   await expect(async () => {
+    await page.waitForTimeout(120);
     const next = await box(page, id);
-    const still =
-      Math.abs(next.cx - last.cx) +
-        Math.abs(next.cy - last.cy) +
-        Math.abs(next.width - last.width) <
-      0.5;
+    const moved =
+      Math.abs(next.cx - last.cx) + Math.abs(next.cy - last.cy) + Math.abs(next.width - last.width);
     last = next;
-    expect(still).toBe(true);
-  }).toPass({ intervals: [150] });
+    agreed = moved < 0.5 ? agreed + 1 : 0;
+    expect(agreed).toBeGreaterThanOrEqual(2);
+  }).toPass({ intervals: [0], timeout: 15_000 });
   return last;
 };
 const drag = async (page: Page, from: { cx: number; cy: number }, dx: number, dy: number) => {

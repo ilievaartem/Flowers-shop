@@ -39,8 +39,13 @@ name: builder
 - assertVisible: 'Add Red rose.*1 in bouquet'
 
 # Too few flowers cannot be bought.
-- tapOn: 'Add to bag.*'
-- assertVisible: 'A bouquet needs at least 3 flowers.*'
+# The message leaves after a few seconds, which a slow simulator can miss, so ask again.
+- retry:
+    maxRetries: 2
+    commands:
+      - tapOn: 'Add to bag.*'
+      - assertVisible: 'A bouquet needs at least 3 flowers.*'
+- assertVisible: 'Bag, empty'
 
 # Start from an idea, change the paper, save, buy.
 - swipe:
@@ -88,7 +93,7 @@ name: builder
 - tapOn: 'Wrapping'
 - tapOn: 'Save bouquet'
 - tapOn: 'Add to bag.*'
-- tapOn: 'View bag'
+- tapOn: 'Bag, 1 .*'
 - assertVisible: 'For Ada'
 - takeScreenshot: 05-bag
 

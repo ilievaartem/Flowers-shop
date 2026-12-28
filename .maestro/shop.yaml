@@ -27,7 +27,7 @@ name: shop
     centerElement: true
 - takeScreenshot: 07-product
 - tapOn: 'Add to bag.*'
-- tapOn: 'View bag'
+- tapOn: 'Bag, 1 .*'
 - assertVisible: 'Ember'
 - scrollUntilVisible:
     element: 'Check out'

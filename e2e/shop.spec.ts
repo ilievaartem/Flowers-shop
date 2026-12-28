@@ -79,14 +79,18 @@ test('buys flowers as a guest', async ({ page }) => {
 test('removing a line can be undone', async ({ page }) => {
   await page.goto('/flowers/ember');
   await page.getByRole('button', { name: /Add to bag/ }).click();
-  await page.goto('/bag');
+  await page.getByRole('button', { name: 'View bag' }).click();
+  await expect(page).toHaveURL(/\/bag/);
+  // The product page stays loaded behind the bag, so look at visible text only.
+  const line = page.getByText('Ember', { exact: true }).filter({ visible: true });
+  await expect(line).toBeVisible();
   await page
     .getByRole('button', { name: /^Remove/ })
     .last()
     .click();
-  await expect(page.getByText('Ember', { exact: true })).toHaveCount(0);
+  await expect(line).toHaveCount(0);
   await page.getByRole('button', { name: 'Undo' }).click();
-  await expect(page.getByText('Ember', { exact: true })).toBeVisible();
+  await expect(line).toBeVisible();
 });
 
 test('favorites are kept', async ({ page }) => {

@@ -16,13 +16,20 @@ name: account
 - pressKey: Enter
 - inputText: 'sweet-peas'
 - pressKey: Enter
-# iOS offers to keep the password.
-- tapOn:
-    text: 'Not Now'
-    optional: true
-- scrollUntilVisible:
-    element: 'Sign out'
-    centerElement: true
+# iOS offers to save the password. On a new simulator the offer can take many seconds to come,
+# and it covers the page, so look for it until the page underneath is reached.
+- repeat:
+    while:
+      notVisible: 'Sign out'
+    times: 12
+    commands:
+      - tapOn:
+          text: 'Not Now'
+          optional: true
+      - swipe:
+          start: 50%, 70%
+          end: 50%, 40%
+- assertVisible: 'Sign out'
 - takeScreenshot: 11-account
 
 # The session is still there after the app is closed.
