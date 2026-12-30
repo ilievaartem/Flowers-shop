@@ -137,7 +137,7 @@ jobs:
           ram-size: 4096M
           disable-animations: false
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
-          script: adb install -r maestro-results/anthology.apk && bash scripts/maestro-ci.sh
+          script: bash scripts/quiet-emulator.sh && adb install -r maestro-results/anthology.apk && bash scripts/maestro-ci.sh
       - uses: actions/upload-artifact@v7
         if: always()
         with:
