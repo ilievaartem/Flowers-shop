@@ -6,12 +6,22 @@ const box = async (page: Page, id: string) => {
   if (!b) throw new Error(`${id} is not on screen`);
   return { ...b, cx: b.x + b.width / 2, cy: b.y + b.height / 2 };
 };
-/** Wait until the flower has finished gliding: three readings in a row, apart in time, that agree. */
+/** Lets the page draw. Counting frames, not time, still works when a busy machine freezes the page. */
+const frames = (page: Page, count: number) =>
+  page.evaluate(
+    (left) =>
+      new Promise<void>((done) => {
+        const next = () => (left-- > 0 ? requestAnimationFrame(next) : done());
+        next();
+      }),
+    count,
+  );
+/** Wait until the flower has finished gliding: three readings in a row, frames apart, that agree. */
 const settled = async (page: Page, id: string) => {
   let last = await box(page, id);
   let agreed = 0;
   await expect(async () => {
-    await page.waitForTimeout(120);
+    await frames(page, 8);
     const next = await box(page, id);
     const moved =
       Math.abs(next.cx - last.cx) + Math.abs(next.cy - last.cy) + Math.abs(next.width - last.width);
