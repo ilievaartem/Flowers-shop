@@ -42,3 +42,26 @@ jobs:
           path: |
             playwright-report
             test-results
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker compose up --build --wait
+      - name: Open the pages
+        run: |
+          check() {
+            code=$(curl -s -o page.html -w '%{http_code}' "http://localhost:8080$1")
+            if [ "$code" != "$2" ] || ! grep -q "$3" page.html; then
+              echo "::error::$1 gave $code, expected $2 with \"$3\""
+              exit 1
+            fi
+          }
+          check / 200 Anthology
+          check /shop 200 Anthology
+          check /flowers/blue-hour 200 'Blue Hour'
+          check /flowers/added-later 200 Anthology
+          check /no-such-page 404 Anthology
+      - if: failure()
+        run: docker compose logs

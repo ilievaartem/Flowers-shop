@@ -32,6 +32,17 @@ Builder input: touch gestures, mouse, buttons, and on the web the keyboard.
 | `D`, `Delete`, `Esc`             | Duplicate, remove, deselect |
 | `Ctrl/Cmd+Z`, `Ctrl/Cmd+Shift+Z` | Undo, redo                  |
 
+## Docker
+
+Runs the finished website without Node on your machine. It is for the website only: phones need their own builds, and `npm run web` is better while you write code.
+
+```bash
+docker compose up --build      # http://localhost:8080
+docker compose down            # stops it
+```
+
+It runs in demo mode unless `.env` holds the two Supabase values from the next section. They are built into the site, so run the first command again after you change them. Set `WEB_PORT` to use another port. The site answers only on your own machine; on a server, put a proxy with HTTPS in front of it.
+
 ## Supabase
 
 Local, with Docker running:
@@ -79,7 +90,7 @@ Before the first browser run: `npx playwright install chromium`, and `npm run bu
 
 ### Phones
 
-The `Web` workflow in GitHub Actions checks the shared code, builds the site and runs the Playwright tests. The `Mobile` workflow builds the real Android and iOS apps in demo mode and runs the Maestro flows on an Android emulator and an iPhone simulator. Both run on every push to `master` and on pull requests. Each `Mobile` run keeps the APK, the simulator app, screenshots and logs as downloads.
+The `Web` workflow in GitHub Actions checks the shared code, builds the site, runs the Playwright tests, and builds and opens the Docker image. The `Mobile` workflow builds the real Android and iOS apps in demo mode and runs the Maestro flows on an Android emulator and an iPhone simulator. Both run on every push to `master` and on pull requests. Each `Mobile` run keeps the APK, the simulator app, screenshots and logs as downloads.
 
 To run the flows on your own machine, start an emulator, then:
 
